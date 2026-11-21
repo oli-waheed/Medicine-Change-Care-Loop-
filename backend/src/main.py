@@ -6,6 +6,7 @@ from .api.change_processing_outcomes import router as change_processing_outcomes
 from .api.daily_updates import daily_update_lifespan
 from .api.daily_updates import router as daily_updates_router
 from .api.exports import router as exports_router
+from .api.hospital_pharmacy import router as hospital_pharmacy_router
 from .api.intelligence_v1 import router as intelligence_v1_router
 from .api.latest_release_check import router as latest_release_check_router
 from .api.medicine_catalogue import router as medicine_catalogue_router
@@ -57,6 +58,8 @@ app.include_router(source_history_router)
 app.include_router(exports_router)
 # Feature 017: the versioned, read-only medicine intelligence API for other software.
 app.include_router(intelligence_v1_router)
+# Feature 019: the simulated hospital pharmacy's daily digest (constitution 1.2.0).
+app.include_router(hospital_pharmacy_router)
 
 
 @app.get("/health")

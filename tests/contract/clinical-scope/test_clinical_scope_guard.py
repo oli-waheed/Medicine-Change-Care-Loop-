@@ -119,6 +119,18 @@ def test_api_offers_no_operation_that_changes_or_closes_cases():
         ("GET", "/api/v1/changes"),
         ("GET", "/api/v1/shortages"),
         ("GET", "/api/v1/quality-checks"),
+        # Feature 019 (constitution 1.2.0): the simulated hospital pharmacy. Settings and
+        # interests are recorded with initials; digests and steps are stored once and
+        # never change a review case; e-mail goes to a local outbox only.
+        ("GET", "/api/hospital-pharmacy"),
+        ("PUT", "/api/hospital-pharmacy"),
+        ("POST", "/api/hospital-pharmacy/interests"),
+        ("DELETE", "/api/hospital-pharmacy/interests/{interest_id}"),
+        ("GET", "/api/hospital-pharmacy/digests"),
+        ("GET", "/api/hospital-pharmacy/digests/{digest_id}"),
+        ("POST", "/api/hospital-pharmacy/digests/generate"),
+        ("POST", "/api/hospital-pharmacy/digests/{digest_id}/items/{item_id}/steps"),
+        ("GET", "/api/hospital-pharmacy/deliveries"),
     }
 
 

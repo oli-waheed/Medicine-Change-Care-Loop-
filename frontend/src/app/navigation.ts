@@ -5,6 +5,7 @@ export type PageId =
   | "medicine-catalogue"
   | "medicine-shortages"
   | "source-history"
+  | "hospital-pharmacy"
   | "about-data"
   | "not-found";
 
@@ -31,6 +32,12 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   },
   // Feature 010: stored source files and release quality checks.
   { page: "source-history", path: "/source-history", label: "Source History" },
+  // Feature 019: the simulated hospital pharmacy's daily digest.
+  {
+    page: "hospital-pharmacy",
+    path: "/hospital-pharmacy",
+    label: "Hospital Pharmacy",
+  },
   { page: "about-data", path: "/about-data", label: "About the Data" },
 ];
 
@@ -39,6 +46,7 @@ export const PAGE_TITLES: Record<PageId, string> = {
   "medicine-catalogue": "Medicine Catalogue",
   "medicine-shortages": "Medicine Shortages",
   "source-history": "Source History",
+  "hospital-pharmacy": "Hospital Pharmacy",
   "about-data": "About the Data",
   "not-found": "Page not found",
 };

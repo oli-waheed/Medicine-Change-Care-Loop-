@@ -32,6 +32,7 @@ clinical decisions.
 | 015 Medicine change impact explorer | Linked records of a package or product, each verified, possible or missing | Approved 2026-11-30 (T007) |
 | 016 Supply signals | Shortage and register facts side by side; no forecast | Approved 2026-11-30 (T006) |
 | 017 Medicine intelligence API | Versioned read-only `/api/v1` for other software | Waiting for approval (T005) |
+| 019 Hospital pharmacy daily digest | Daily digest of shortage reports for the medicines a simulated hospital pharmacy follows; review and communication steps; local outbox e-mail | Waiting for approval (T008) |
 
 Decisions already taken: the backend's daily update is the only scheduler
 (T016); a VNR change counts as a change (T018); CI runs on every push.
@@ -81,6 +82,20 @@ supplier deliveries.
 
 The team should choose A or B (or A first, then B).
 
+### 2.4 Chosen on 2026-11-21: A, then a hospital pharmacy digest
+
+The team built direction A (015–017) and then, instead of 015B, a **hospital
+pharmacy daily digest** (feature 019). The constitution was amended to 1.2.0
+for it: one simulated hospital pharmacy is the user organisation; its
+pharmacists configure the medicines it follows (ATC prefixes, active-substance
+codes, VNRs: a list to monitor, not stock); a daily digest of Fimea's shortage
+reports for those medicines is e-mailed to simulated addresses through a local
+outbox only; review and communication steps are recorded with initials. The
+pharmacy, not individual doctors, is the user: it follows availability and
+informs the wards. Inventory, real e-mail and patient data stay out of scope.
+Before any real use: pharmacist interviews (§2.1), real identities (§3.3) and a
+decision about a real mail service.
+
 ## 3. Pharmacy direction (after the course, or by amendment)
 
 ### 3.1 What does not work
@@ -114,7 +129,7 @@ a proposal until enacted.
 
 ### 3.3 Foundation work both routes need
 
-Proposed as a feature after 018 (numbers 001–017 are used):
+Proposed as later features (numbers 001–019 are used):
 
 - organisations and user accounts with role-based permissions;
 - an audit log of who reviewed what and when (feature 007 records initials and

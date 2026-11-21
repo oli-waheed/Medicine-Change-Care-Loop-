@@ -10,6 +10,7 @@ import type { OpenReviewCase } from "../pages/open-review-cases/openReviewCases"
 import { CLINICAL_WORDS } from "../test/clinicalWords";
 import { catalogueFetch } from "../test/catalogueFixtures";
 import { shortageFetch } from "../test/shortageFixtures";
+import { hospitalFetch } from "../test/hospitalFixtures";
 import sourceHistory from "../test/sourceHistoryResponse.json";
 
 function fixture(id: string, removed: boolean): OpenReviewCase {
@@ -143,6 +144,7 @@ const ALLOWED_LINKS: [string, string][] = [
   ["Medicine Catalogue", "/medicine-catalogue"],
   ["Medicine Shortages", "/medicine-shortages"],
   ["Source History", "/source-history"],
+  ["Hospital Pharmacy", "/hospital-pharmacy"],
   ["About the Data", "/about-data"],
   ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   ["CC BY 4.0 licence", "https://creativecommons.org/licenses/by/4.0/"],
@@ -152,10 +154,33 @@ const ALLOWED_LINKS: [string, string][] = [
   ["Review history (CSV)", "/api/exports/review-history.csv"],
 ];
 
-type Mode = "cases" | "catalogue" | "shortages";
+// Feature 019 (constitution 1.2.0): the simulated hospital pharmacy records
+// review steps, medicine interests and settings, each with initials. These are
+// its only writing controls; they never change a review case.
+const HOSPITAL_BUTTONS = [
+  /^Generate today’s digest$/,
+  /^\d{4}-\d{2}-\d{2}/,
+  /^Record a step$/,
+  /^(Reviewed|Communicated|No communication needed|Cancel)$/,
+  /^Add interest$/,
+  /^Remove [A-Za-z0-9-]+$/,
+  /^Save settings$/,
+];
+const HOSPITAL_INPUTS = [
+  ["text", "Your initials"],
+  ["text", "Department"],
+  ["text", "Code"],
+  ["text", "Label"],
+  ["text", "Pharmacy name"],
+  ["checkbox", "Send the daily digest e-mail"],
+];
+const HOSPITAL_TEXTAREAS = ["Note", "Recipients"];
+const HOSPITAL_SELECTS = ["Interest type"];
+
+type Mode = "cases" | "catalogue" | "shortages" | "hospital";
 
 const MODE_CONTROLS: Record<
-  Exclude<Mode, "cases">,
+  Exclude<Mode, "cases" | "hospital">,
   { buttons: RegExp[]; inputs: string[]; selects: string[] }
 > = {
   catalogue: {
@@ -171,10 +196,13 @@ const MODE_CONTROLS: Record<
 };
 
 function expectOnlyAllowedControls(mode: Mode = "cases") {
-  const controls = mode === "cases" ? null : MODE_CONTROLS[mode];
+  const controls =
+    mode === "cases" || mode === "hospital" ? null : MODE_CONTROLS[mode];
   const buttons = controls
     ? [...ALLOWED_BUTTONS, ...controls.buttons]
-    : ALLOWED_BUTTONS;
+    : mode === "hospital"
+      ? [...ALLOWED_BUTTONS, ...HOSPITAL_BUTTONS]
+      : ALLOWED_BUTTONS;
   for (const button of screen.queryAllByRole("button", { hidden: true })) {
     const name = button.textContent?.trim() ?? "";
     expect(
@@ -189,7 +217,21 @@ function expectOnlyAllowedControls(mode: Mode = "cases") {
       pair,
     );
   }
-  if (controls) {
+  if (mode === "hospital") {
+    for (const input of document.querySelectorAll("input")) {
+      expect(HOSPITAL_INPUTS).toContainEqual([
+        input.getAttribute("type"),
+        input.labels?.[0]?.textContent?.trim(),
+      ]);
+    }
+    for (const area of document.querySelectorAll("textarea")) {
+      expect(HOSPITAL_TEXTAREAS).toContain(area.labels?.[0]?.textContent);
+    }
+    for (const select of document.querySelectorAll("select")) {
+      expect(HOSPITAL_SELECTS).toContain(select.labels?.[0]?.textContent);
+    }
+    expect(document.querySelectorAll("form")).toHaveLength(0);
+  } else if (controls) {
     // These fields only narrow what is read; nothing is ever submitted.
     for (const input of document.querySelectorAll("input")) {
       expect(["search", "text"]).toContain(input.getAttribute("type"));
@@ -228,17 +270,22 @@ describe("Application clinical scope (feature 003)", () => {
 
   beforeEach(() => {
     fetchMock = vi.fn(async (url: string, init?: RequestInit) =>
-      url.startsWith("/api/source-history")
-        ? { ok: true, json: async () => structuredClone(sourceHistory) }
-        : url.startsWith("/api/medicine-catalogue")
-          ? catalogueFetch(url)
-          : url.startsWith("/api/shortages") ||
-              url.startsWith("/api/daily-updates")
-            ? shortageFetch(url, init)
-            : {
-                ok: true,
-                json: async () => [fixture("100", false), fixture("300", true)],
-              },
+      url.startsWith("/api/hospital-pharmacy")
+        ? hospitalFetch(url, init)
+        : url.startsWith("/api/source-history")
+          ? { ok: true, json: async () => structuredClone(sourceHistory) }
+          : url.startsWith("/api/medicine-catalogue")
+            ? catalogueFetch(url)
+            : url.startsWith("/api/shortages") ||
+                url.startsWith("/api/daily-updates")
+              ? shortageFetch(url, init)
+              : {
+                  ok: true,
+                  json: async () => [
+                    fixture("100", false),
+                    fixture("300", true),
+                  ],
+                },
     );
     vi.stubGlobal("fetch", fetchMock);
   });
@@ -369,5 +416,25 @@ describe("Application clinical scope (feature 003)", () => {
     );
     expect(posts.map(([url]) => url)).toEqual(["/api/shortages/update"]);
     expectOnlyAllowedControls("shortages");
+  });
+  it("keeps Hospital Pharmacy to its recorded steps and settings", async () => {
+    window.history.replaceState(null, "", "/hospital-pharmacy");
+    render(<App />);
+    await screen.findByRole("heading", { level: 1, name: "Hospital Pharmacy" });
+    await screen.findByRole("article", { name: "Selected digest" });
+    expectOnlyAllowedControls("hospital");
+
+    for (const button of screen.getAllByRole("button", {
+      name: "Record a step",
+    })) {
+      fireEvent.click(button);
+    }
+    expectOnlyAllowedControls("hospital");
+
+    // Loading the page only reads.
+    for (const [url, options] of fetchMock.mock.calls) {
+      expect(String(url)).toMatch(/^\/api\/hospital-pharmacy(\/|\?|$)/);
+      expect(options?.method ?? "GET").toBe("GET");
+    }
   });
 });
