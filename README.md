@@ -14,6 +14,15 @@ The same validated release can be browsed in a read-only Medicine Catalogue, and
 
 The project focuses on traceability, evidence quality, and pharmacist-led review.
 
+## Documentation
+
+- [Architecture and data flow](docs/architecture.md): diagrams of the system, the release and shortage pipelines, the review loop and the hospital digest; code map and design decisions.
+- [Guided demo](docs/demo-guide.md): a 15-minute walk-through on simulated data, built with `backend/tools/demo_data.py`.
+- [Limitations and safety statement](docs/limitations-and-safety.md): what the prototype does and does not do.
+- [Roadmap](docs/roadmap.md) and the project [constitution](.specify/memory/constitution.md).
+
+![Open review case with before and after values (simulated data)](docs/images/demo-review-case.png)
+
 ## Key Features
 
 - Retrieve the Fimea Basic Register XML source and Fimea's open shortage data.
@@ -290,6 +299,10 @@ Cases, case status events (with the reviewer's initials and note), the source-re
 
 `backend/data/` is git-ignored. Delete it to start from an empty state; the schema is created automatically. New nullable columns are added to an existing database automatically (feature 007 added the reviewer's initials and note); other schema changes are not migrated, so after such a change delete `backend/data/` once.
 
+#### Demo data
+
+`python backend/tools/demo_data.py` builds a demo database in `backend/data/demo/` from the simulated fixtures, through the app's own workflows: two compared releases, two shortage files and a hospital pharmacy digest. The [guided demo](docs/demo-guide.md) shows how to start the backend on it (feature 018).
+
 #### Running with real Fimea data
 
 Keep real Fimea data in its own database. The synthetic test releases are dated 2099, so in the default database they stay newer than any real release and hide it. In PowerShell, set both variables in the window that starts the backend:
@@ -364,7 +377,7 @@ From the project root:
 python -m pytest
 ```
 
-Expected: `378 passed`. Lint and format checks run from the `backend` folder, where Ruff's settings live:
+Expected: `379 passed`. Lint and format checks run from the `backend` folder, where Ruff's settings live:
 
 ```powershell
 cd backend
@@ -437,7 +450,11 @@ Medicine-Change-Care-Loop/
 +-- project-plans/
 +-- docs/
 |   +-- development-notes/
+|   +-- images/
 |   +-- validation/
+|   +-- architecture.md
+|   +-- demo-guide.md
+|   +-- limitations-and-safety.md
 |   +-- roadmap.md
 |
 +-- README.md
@@ -464,13 +481,14 @@ Medicine-Change-Care-Loop/
 | 015 Medicine change impact explorer | [spec](specs/015-medicine-impact-explorer/spec.md) | done (approved 2026-11-30) |
 | 016 Supply signals | [spec](specs/016-supply-signals/spec.md) | done (approved 2026-11-30) |
 | 017 Medicine intelligence API | [spec](specs/017-medicine-intelligence-api/spec.md) | T001–T004 done; T005 (approval) open |
+| 018 Portfolio release | [spec](specs/018-portfolio-release/spec.md) | T001–T005 done; T006 (approval) open |
 | 019 Hospital pharmacy daily digest | [spec](specs/019-hospital-pharmacy-digest/spec.md) | T001–T007 done; T008 (approval) open |
 
-The implementation includes source-release ingestion, source-data normalization, evidence preservation, change detection per package, matching outcomes, review-case generation, backend API endpoints, an n8n ingestion workflow, and a frontend review workspace. Feature 002 ([specs/002-case-review-readability](specs/002-case-review-readability/spec.md)) improved the readability of the review page; feature 003 ([specs/003-app-shell-and-themes](specs/003-app-shell-and-themes/spec.md)) added the application shell, About the Data, case search and separate review layouts; feature 004 ([specs/004-interactive-medicine-catalogue](specs/004-interactive-medicine-catalogue/spec.md)) added the read-only Medicine Catalogue and its API under `/api/medicine-catalogue`; feature 005 ([specs/005-fimea-release-check](specs/005-fimea-release-check/spec.md)) added "Check for new Fimea release" on About the Data; feature 006 ([specs/006-medicine-shortages](specs/006-medicine-shortages/spec.md)) added Medicine Shortages and the daily automatic update; feature 007 ([specs/007-care-loop-review-and-shortage-cases](specs/007-care-loop-review-and-shortage-cases/spec.md)) added recorded reviews and shortage review cases; feature 008 ([specs/008-source-cleanup-labels](specs/008-source-cleanup-labels/spec.md)) added labels for likely source clean-ups; feature 009 ([specs/009-faster-lighter-catalogue](specs/009-faster-lighter-catalogue/spec.md)) made reading a release about three times faster and five times lighter; feature 010 ([specs/010-source-history-and-quality-checks](specs/010-source-history-and-quality-checks/spec.md)) added Source History and automatic release quality checks; feature 011 ([specs/011-csv-exports](specs/011-csv-exports/spec.md)) added CSV exports of cases and review history; feature 012 ([specs/012-new-since-last-visit](specs/012-new-since-last-visit/spec.md)) marks what is new since the browser's previous visit; feature 013 ([specs/013-package-timeline](specs/013-package-timeline/spec.md)) added each package's change history to the catalogue; feature 014 ([specs/014-completeness-structure-coverage](specs/014-completeness-structure-coverage/spec.md)) added field-completeness and source-structure checks and states on Medicine Shortages that an unlisted medicine is not shown to be available; feature 015 ([specs/015-medicine-impact-explorer](specs/015-medicine-impact-explorer/spec.md)) shows each package's and product's linked records; feature 016 ([specs/016-supply-signals](specs/016-supply-signals/spec.md)) adds supply signals; feature 017 ([specs/017-medicine-intelligence-api](specs/017-medicine-intelligence-api/spec.md)) adds the read-only medicine intelligence API; feature 019 ([specs/019-hospital-pharmacy-digest](specs/019-hospital-pharmacy-digest/spec.md)) adds the simulated hospital pharmacy's daily digest, after the constitution was amended to version 1.2.0 with the team's agreement.
+The implementation includes source-release ingestion, source-data normalization, evidence preservation, change detection per package, matching outcomes, review-case generation, backend API endpoints, an n8n ingestion workflow, and a frontend review workspace. Feature 002 ([specs/002-case-review-readability](specs/002-case-review-readability/spec.md)) improved the readability of the review page; feature 003 ([specs/003-app-shell-and-themes](specs/003-app-shell-and-themes/spec.md)) added the application shell, About the Data, case search and separate review layouts; feature 004 ([specs/004-interactive-medicine-catalogue](specs/004-interactive-medicine-catalogue/spec.md)) added the read-only Medicine Catalogue and its API under `/api/medicine-catalogue`; feature 005 ([specs/005-fimea-release-check](specs/005-fimea-release-check/spec.md)) added "Check for new Fimea release" on About the Data; feature 006 ([specs/006-medicine-shortages](specs/006-medicine-shortages/spec.md)) added Medicine Shortages and the daily automatic update; feature 007 ([specs/007-care-loop-review-and-shortage-cases](specs/007-care-loop-review-and-shortage-cases/spec.md)) added recorded reviews and shortage review cases; feature 008 ([specs/008-source-cleanup-labels](specs/008-source-cleanup-labels/spec.md)) added labels for likely source clean-ups; feature 009 ([specs/009-faster-lighter-catalogue](specs/009-faster-lighter-catalogue/spec.md)) made reading a release about three times faster and five times lighter; feature 010 ([specs/010-source-history-and-quality-checks](specs/010-source-history-and-quality-checks/spec.md)) added Source History and automatic release quality checks; feature 011 ([specs/011-csv-exports](specs/011-csv-exports/spec.md)) added CSV exports of cases and review history; feature 012 ([specs/012-new-since-last-visit](specs/012-new-since-last-visit/spec.md)) marks what is new since the browser's previous visit; feature 013 ([specs/013-package-timeline](specs/013-package-timeline/spec.md)) added each package's change history to the catalogue; feature 014 ([specs/014-completeness-structure-coverage](specs/014-completeness-structure-coverage/spec.md)) added field-completeness and source-structure checks and states on Medicine Shortages that an unlisted medicine is not shown to be available; feature 015 ([specs/015-medicine-impact-explorer](specs/015-medicine-impact-explorer/spec.md)) shows each package's and product's linked records; feature 016 ([specs/016-supply-signals](specs/016-supply-signals/spec.md)) adds supply signals; feature 017 ([specs/017-medicine-intelligence-api](specs/017-medicine-intelligence-api/spec.md)) adds the read-only medicine intelligence API; feature 018 ([specs/018-portfolio-release](specs/018-portfolio-release/spec.md)) adds the architecture, demo and safety documents and the demo-data tool; feature 019 ([specs/019-hospital-pharmacy-digest](specs/019-hospital-pharmacy-digest/spec.md)) adds the simulated hospital pharmacy's daily digest, after the constitution was amended to version 1.2.0 with the team's agreement.
 
 Verification:
 
-- 378 backend tests and 134 frontend tests pass. They include guards that keep all test and demo data simulated and that keep the view and workflow free of clinical decisions.
+- 379 backend tests and 134 frontend tests pass. They include guards that keep all test and demo data simulated and that keep the view and workflow free of clinical decisions.
 - The end-to-end acceptance run passed all 10 steps; the results are recorded in [quickstart.md](specs/001-ingestion-case-pipeline/quickstart.md#acceptance-results-t034).
 
 One real Basic Register release (2026-10-06) and one real shortage file (2026-11-20) have been loaded and checked ([004 research.md](specs/004-interactive-medicine-catalogue/research.md), [006 spec.md](specs/006-medicine-shortages/spec.md)). Two real releases (2026-10-06 and 2026-11-21) were compared on 2026-11-21: the order was strictly increasing and no `Pakkaustunnus` repeated within a release ([validation report](docs/validation/2026-11-21-real-release-comparison.md)). A second pair (2026-11-21 and 2026-11-30) was compared on 2026-11-30: every automatic release check passed, with 197 changed, 10 removed and 119 new packages, and the first pair gave the same figures again ([second validation report](docs/validation/2026-11-30-real-release-comparison.md)). Before relying on live Fimea data, the remaining validation is to keep repeating this on later releases, which the daily update collects, with `backend/tools/compare_releases.py`, and to check the current Fimea XSD (the XML declares `Perusrekisteri_Fimea_2022.xsd`, which the project does not have; until then each release's structure is compared with the previous one, feature 014) ([research.md](specs/001-ingestion-case-pipeline/research.md)).

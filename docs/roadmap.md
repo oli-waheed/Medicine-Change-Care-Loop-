@@ -32,6 +32,7 @@ clinical decisions.
 | 015 Medicine change impact explorer | Linked records of a package or product, each verified, possible or missing | Approved 2026-11-30 (T007) |
 | 016 Supply signals | Shortage and register facts side by side; no forecast | Approved 2026-11-30 (T006) |
 | 017 Medicine intelligence API | Versioned read-only `/api/v1` for other software | Waiting for approval (T005) |
+| 018 Portfolio release | Architecture, guided demo, limitations and safety statement, demo-data tool | Waiting for approval (T006) |
 | 019 Hospital pharmacy daily digest | Daily digest of shortage reports for the medicines a simulated hospital pharmacy follows; review and communication steps; local outbox e-mail | Waiting for approval (T008) |
 
 Decisions already taken: the backend's daily update is the only scheduler
@@ -68,7 +69,7 @@ them with a clean-up label (feature 008). 2026-11-21 → 2026-11-30: 197 changed
 | ~~015~~ Built (2026-11-21) | **Medicine change impact explorer** | Links already in the data: package, product, VNR, active-substance code, strength, form, authorisation holder. Shows verified links, possible links and missing information separately. No graph database needed. |
 | ~~016~~ Built (2026-11-21) | **Supply signals** | Facts side by side for a package or substance: shortage reported and since when, how long earlier shortages lasted, authorisation status, packages with the same VNR or substance. **No prediction and no "risk" score**: the clinical-scope guards forbid such wording, and an unvalidated indicator would look like a clinical assessment. |
 | ~~017~~ Built (2026-11-21) | **Read-only medicine intelligence API** | Documented, versioned endpoints for changes, shortages and quality checks; the base for route B in §3.2. |
-| 018 | **Portfolio release** | Architecture and data-flow diagrams, a guided demo, the limitations and safety statement, interview findings. |
+| ~~018~~ Built (2026-11-21) | **Portfolio release** | Architecture and data-flow diagrams, a guided demo with a demo-data tool, the limitations and safety statement. Interview findings are added once the interviews (§2.1) are held. |
 
 ### 2.3 Direction B — pharmacy stock impact (scope change)
 
