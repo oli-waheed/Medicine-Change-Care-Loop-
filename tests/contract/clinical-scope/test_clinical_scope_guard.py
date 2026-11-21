@@ -112,6 +112,13 @@ def test_api_offers_no_operation_that_changes_or_closes_cases():
         # Feature 016: shortage and register facts side by side (read-only, no forecast).
         ("GET", "/api/medicine-catalogue/packages/{pakkaustunnus}/supply-signals"),
         ("GET", "/api/medicine-catalogue/products/{product_reference}/supply-signals"),
+        # Feature 017: the versioned read-only intelligence API (contracts/intelligence-api.md).
+        ("GET", "/api/v1"),
+        ("GET", "/api/v1/vnr/{vnr}"),
+        ("GET", "/api/v1/packages/{pakkaustunnus}"),
+        ("GET", "/api/v1/changes"),
+        ("GET", "/api/v1/shortages"),
+        ("GET", "/api/v1/quality-checks"),
     }
 
 

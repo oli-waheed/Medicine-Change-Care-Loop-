@@ -35,6 +35,8 @@ class ApplicationConfig:
     fimea_shortages_url: str = DEFAULT_FIMEA_SHORTAGES_URL
     # None = no daily automatic update (the default when built directly, as in tests).
     daily_update_time: str | None = None
+    # Feature 017: when set, /api/v1 requires this value in the X-API-Key header.
+    api_key: str | None = None
 
     def __post_init__(self) -> None:
         if self.max_source_release_upload_bytes <= 0:
@@ -71,4 +73,5 @@ class ApplicationConfig:
             daily_update_time=parse_daily_update_time(
                 os.environ.get("DAILY_UPDATE_TIME", DEFAULT_DAILY_UPDATE_TIME)
             ),
+            api_key=os.environ.get("MEDICINE_API_KEY") or None,
         )
