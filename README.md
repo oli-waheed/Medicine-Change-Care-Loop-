@@ -266,6 +266,16 @@ python tools\compare_releases.py data\real\source-releases --pairs 3 --out data\
 
 The report shows whether the release order is strictly increasing, whether any `Pakkaustunnus` repeats within a release, how many are in both releases, and the changed, removed and new packages, VNR changes and source clean-up labels.
 
+#### Demo with review cases from real data
+
+Real Fimea changes never match the simulated records, so the real-data database has no review cases. To show the review workflow on the newest real change, run the demo helper from the `backend` folder (stop the backend first; the frontend can keep running):
+
+```powershell
+python tools\make_real_demo.py
+```
+
+It runs **Check for new Fimea release** on the real-data database (`data/real`), then writes fictional medication records (`SIM-DEMO-…`, fictional people, real public package IDs, no patient data) for a few packages of the newest change: one with a VNR change, up to three other changed packages, one package no longer present, and two records on one more package, which must stay `AMBIGUOUS`. It loads the two releases of that change into a separate demo database (`data/demo-latest`) and starts the backend on it at port 8000; press Ctrl+C to stop it. The real-data database is only read. When Fimea has published nothing new since the demo was built, it reuses the demo. `--offline` skips the Fimea check and starts the existing demo at once; `--rebuild` builds it again.
+
 ### Frontend
 
 Open a second terminal and navigate to the frontend directory:
@@ -405,7 +415,7 @@ The implementation includes source-release ingestion, source-data normalization,
 
 Verification:
 
-- 356 backend tests and 128 frontend tests pass. They include guards that keep all test and demo data simulated and that keep the view and workflow free of clinical decisions.
+- 360 backend tests and 128 frontend tests pass. They include guards that keep all test and demo data simulated and that keep the view and workflow free of clinical decisions.
 - The end-to-end acceptance run passed all 10 steps; the results are recorded in [quickstart.md](specs/001-ingestion-case-pipeline/quickstart.md#acceptance-results-t034).
 
 One real Basic Register release (2026-10-06) and one real shortage file (2026-11-20) have been loaded and checked ([004 research.md](specs/004-interactive-medicine-catalogue/research.md), [006 spec.md](specs/006-medicine-shortages/spec.md)). Two real releases (2026-10-06 and 2026-11-21) were compared on 2026-11-21: the order was strictly increasing and no `Pakkaustunnus` repeated within a release ([validation report](docs/validation/2026-11-21-real-release-comparison.md)). A second pair (2026-11-21 and 2026-11-30) was compared on 2026-11-30: every automatic release check passed, with 197 changed, 10 removed and 119 new packages, and the first pair gave the same figures again ([second validation report](docs/validation/2026-11-30-real-release-comparison.md)). Before relying on live Fimea data, the remaining validation is to keep repeating this on later releases, which the daily update collects, with `backend/tools/compare_releases.py`, and to check the current Fimea XSD (the XML declares `Perusrekisteri_Fimea_2022.xsd`, which the project does not have; until then each release's structure is compared with the previous one, feature 014) ([research.md](specs/001-ingestion-case-pipeline/research.md)).
