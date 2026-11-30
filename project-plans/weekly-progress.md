@@ -96,4 +96,5 @@ Status on 2026-11-21.
 - **Real-data demo helper** (30 Nov): `backend/tools/make_real_demo.py` builds a separate demo database with review cases from the newest real change, using fictional records with real public package IDs (README, "Demo with review cases from real data").
 - **Start script** (30 Nov): `start.bat` starts the backend (demo, real or test data) and the frontend in two windows and opens the app.
 - **Features 017–019 merged** (30 Nov): the read-only medicine intelligence API (017), the hospital pharmacy daily digest with constitution 1.2.0 (019) and the portfolio release (018) were committed locally on 21 Nov but not pushed; the team approved them, and they were brought onto `main` after today's changes (pull request).
+- **GitHub Codespaces** (30 Nov): "Open in GitHub Codespaces" in the README starts the app in the browser with the synthetic test releases (`.devcontainer/`).
 - Features 001–019 are done and approved.

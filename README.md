@@ -1,6 +1,7 @@
 # Medicine Change Care Loop
 
 [![CI](https://github.com/oli-waheed/Medicine-Change-Care-Loop-/actions/workflows/ci.yml/badge.svg)](https://github.com/oli-waheed/Medicine-Change-Care-Loop-/actions/workflows/ci.yml)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/oli-waheed/Medicine-Change-Care-Loop-?quickstart=1)
 
 A software development project exploring how changes in official medicine information can be captured, compared, and presented for pharmacist review.
 
@@ -241,6 +242,10 @@ The following boundaries apply:
 
 The full setup and acceptance guide, with the expected output of every command, is in
 [specs/001-ingestion-case-pipeline/quickstart.md](specs/001-ingestion-case-pipeline/quickstart.md).
+
+### Quick start in the browser (GitHub Codespaces)
+
+Press **Open in GitHub Codespaces** at the top of this README (signed in to GitHub). GitHub builds a cloud machine with Python and Node, installs everything and starts the app with the synthetic test releases, so **Open Review Cases** shows two demo cases; the app opens in a new browser tab (or from the **Ports** tab, "App"). The first start takes a few minutes; later starts reuse the codespace. To restart the app, run `bash .devcontainer/start-app.sh` in the codespace terminal. The codespace uses its own database and has no real Fimea data until you press **Check for new Fimea release** there; for the real-data demo use your own computer (below). Codespaces count against your GitHub account's free monthly hours; stop or delete the codespace at https://github.com/codespaces when you are done.
 
 ### Quick start (Windows)
 

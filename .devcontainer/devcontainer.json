@@ -1,0 +1,19 @@
+{
+  "name": "Medicine Change Care Loop",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" }
+  },
+  "postCreateCommand": "python -m pip install -e './backend[dev]' && cd frontend && npm ci",
+  "postStartCommand": "bash .devcontainer/start-app.sh",
+  "forwardPorts": [5173, 8000],
+  "portsAttributes": {
+    "5173": { "label": "App", "onAutoForward": "openBrowser" },
+    "8000": { "label": "Backend API", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "charliermarsh.ruff"]
+    }
+  }
+}
