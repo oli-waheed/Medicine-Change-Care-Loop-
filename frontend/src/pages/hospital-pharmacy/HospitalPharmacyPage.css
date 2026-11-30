@@ -452,3 +452,10 @@
   height: 1.15rem;
   accent-color: var(--green-strong);
 }
+
+/* Medicine names: blue serif text (decorative; not a link, never underlined). */
+.medicine-name {
+  color: var(--color-medicine);
+  font-family: var(--font-medicine);
+  font-weight: 600;
+}

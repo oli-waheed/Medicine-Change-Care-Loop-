@@ -37,6 +37,8 @@
 
   /* Text */
   --color-heading: #0b4545;
+  --color-medicine: #1d4ed8; /* medicine names: blue, never underlined (5.8-6.7:1) */
+  --font-medicine: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
   --color-title: #7a4f0a; /* bronze-gold page titles, 6.2:1 */
   --color-text: #1b3a3a;
   --color-text-muted: #486463;
