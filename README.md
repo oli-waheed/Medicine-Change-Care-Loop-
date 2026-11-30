@@ -1,6 +1,7 @@
 # Medicine Change Care Loop
 
 [![CI](https://github.com/oli-waheed/Medicine-Change-Care-Loop-/actions/workflows/ci.yml/badge.svg)](https://github.com/oli-waheed/Medicine-Change-Care-Loop-/actions/workflows/ci.yml)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/oli-waheed/Medicine-Change-Care-Loop-?quickstart=1)
 
 A software development project exploring how changes in official medicine information can be captured, compared, and presented for pharmacist review.
 
@@ -241,6 +242,35 @@ The following boundaries apply:
 
 The full setup and acceptance guide, with the expected output of every command, is in
 [specs/001-ingestion-case-pipeline/quickstart.md](specs/001-ingestion-case-pipeline/quickstart.md).
+
+### Quick start in the browser (GitHub Codespaces)
+
+Press **Open in GitHub Codespaces** at the top of this README (signed in to GitHub). GitHub builds a cloud machine with Python and Node, installs everything and starts the app; it opens in a new browser tab (or from the **Ports** tab, "App"). The first start takes a few minutes; later starts reuse the codespace.
+
+With nothing to type, the codespace uses real data:
+
+- If the repository has a GitHub release with the tag `real-data` and the file `real-data.zip`, it downloads and imports it and starts the **demo**: review cases from the newest real change (see "Demo with review cases from real data"). This is checked at every start until it has been imported once.
+- Otherwise it starts with **today's Fimea release and shortages**, downloaded in the codespace: the catalogue, shortages and Hospital Pharmacy, but no release comparison yet.
+
+To publish `real-data.zip` (once, from the computer that holds the real data), make it with the packaging tool from the `backend` folder:
+
+```powershell
+python tools\package_real_data.py
+```
+
+It writes `backend\data\real-data.zip` (and shows it in Explorer) with the stored Fimea files and a copy of the database in which every table holding people's input is emptied: review cases and their steps (initials, notes), hospital pharmacy settings (e-mail recipients), medicine interests, configuration changes and digests. The digest outbox is left out, and your own database is not changed. Then on GitHub open **Releases → Draft a new release**, type the tag `real-data`, drag the zip into the release and press **Publish release**. The release is public; the data is Fimea open data (Finnish Medicines Agency Fimea, CC BY 4.0).
+
+Other modes, in the codespace terminal (the choice is kept for the next start):
+
+```bash
+bash .devcontainer/start-app.sh test                  # the synthetic test releases (two demo cases)
+bash .devcontainer/start-app.sh real                  # real data; downloads today's release and shortages
+bash .devcontainer/start-app.sh demo                  # review cases from the newest real change
+bash .devcontainer/start-app.sh import real-data.zip  # a zip dragged into the codespace, then real mode
+bash .devcontainer/start-app.sh auto                  # back to the default above
+```
+
+Codespaces count against your GitHub account's free monthly hours; stop or delete the codespace at https://github.com/codespaces when you are done.
 
 ### Quick start (Windows)
 

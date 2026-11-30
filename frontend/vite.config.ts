@@ -16,6 +16,8 @@ export default defineConfig({
   },
 
   server: {
+    // GitHub Codespaces opens the dev server under *.app.github.dev.
+    allowedHosts: [".app.github.dev"],
     proxy: {
       "/api": {
         target: "http://127.0.0.1:8000",
