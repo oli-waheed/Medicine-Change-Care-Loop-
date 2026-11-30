@@ -252,7 +252,13 @@ With nothing to type, the codespace uses real data:
 - If the repository has a GitHub release with the tag `real-data` and the file `real-data.zip`, it downloads and imports it and starts the **demo**: review cases from the newest real change (see "Demo with review cases from real data"). This is checked at every start until it has been imported once.
 - Otherwise it starts with **today's Fimea release and shortages**, downloaded in the codespace: the catalogue, shortages and Hospital Pharmacy, but no release comparison yet.
 
-To publish `real-data.zip` (once, from the computer that holds the real data): in PowerShell in the project folder run `Compress-Archive backend\data\real $HOME\Desktop\real-data.zip`, then on GitHub open **Releases → Draft a new release**, type the tag `real-data`, drag the zip into the release and press **Publish release**. The zip is public. It holds Fimea open data (Finnish Medicines Agency Fimea, CC BY 4.0) and what the app stored about it, so check that it holds no real people's names, initials or other personal data before publishing.
+To publish `real-data.zip` (once, from the computer that holds the real data), make it with the packaging tool from the `backend` folder:
+
+```powershell
+python tools\package_real_data.py
+```
+
+It writes `backend\data\real-data.zip` (and shows it in Explorer) with the stored Fimea files and a copy of the database in which every table holding people's input is emptied: review cases and their steps (initials, notes), hospital pharmacy settings (e-mail recipients), medicine interests, configuration changes and digests. The digest outbox is left out, and your own database is not changed. Then on GitHub open **Releases → Draft a new release**, type the tag `real-data`, drag the zip into the release and press **Publish release**. The release is public; the data is Fimea open data (Finnish Medicines Agency Fimea, CC BY 4.0).
 
 Other modes, in the codespace terminal (the choice is kept for the next start):
 
