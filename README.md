@@ -240,6 +240,8 @@ The following boundaries apply:
 - Node.js 24.15.0 or later (also required by n8n 2.42.3)
 - npm
 
+Check with `node -v`. With an older Node the frontend tests fail before they start (`Cannot read properties of undefined (reading 'bind')` in `undici`). If Node was installed with nvm for Windows, `where.exe node` lists `C:\nvm4w\nodejs` first; switch in an administrator PowerShell with `nvm install 24` and `nvm use 24`, then open a new window.
+
 The full setup and acceptance guide, with the expected output of every command, is in
 [specs/001-ingestion-case-pipeline/quickstart.md](specs/001-ingestion-case-pipeline/quickstart.md).
 
@@ -269,6 +271,13 @@ bash .devcontainer/start-app.sh demo                  # review cases from the ne
 bash .devcontainer/start-app.sh import real-data.zip  # a zip dragged into the codespace, then real mode
 bash .devcontainer/start-app.sh auto                  # back to the default above
 ```
+
+After `git pull` in the codespace, run `cd frontend && npm install && cd ..` and then `bash .devcontainer/start-app.sh` to restart the app with the new code.
+
+If the app's tab does not open:
+
+- **401**: the ports went back to Private after a restart. In the **Ports** tab, right-click **5173** and **8000** → **Port Visibility** → **Public**.
+- **404**: the app is not answering. Run `curl -sI http://127.0.0.1:5173 | head -1` in the terminal; if it does not print `200 OK`, restart with `bash .devcontainer/start-app.sh` and read `/tmp/frontend.log`. If it does print `200 OK`, stop forwarding port 5173 and add it again in the Ports tab, or create a new codespace.
 
 Codespaces count against your GitHub account's free monthly hours; stop or delete the codespace at https://github.com/codespaces when you are done.
 
