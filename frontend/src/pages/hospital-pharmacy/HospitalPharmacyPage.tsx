@@ -103,7 +103,7 @@ function ItemName({ item }: { item: DigestItem }) {
   const strength = first.strength.value ?? "";
   return (
     <>
-      {shown(first.name)}
+      <span className="medicine-name">{shown(first.name)}</span>
       {strength && ` ${strength}`}
     </>
   );
@@ -205,7 +205,7 @@ function SameSubstance({ item }: { item: DigestItem }) {
             {same.items.map((product) => (
               <tr key={product.productReference}>
                 <th scope="row">
-                  {shown(product.name)}
+                  <span className="medicine-name">{shown(product.name)}</span>
                   <span className="digest-ref monospace-value">
                     {product.productReference}
                   </span>

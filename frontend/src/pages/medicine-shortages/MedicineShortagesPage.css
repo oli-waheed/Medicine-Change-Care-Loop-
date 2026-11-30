@@ -141,3 +141,10 @@
   font-weight: 400;
   white-space: nowrap;
 }
+
+/* Medicine names: blue serif text (decorative; not a link, never underlined). */
+.shortage-product {
+  color: var(--color-medicine);
+  font-family: var(--font-medicine);
+  font-weight: 600;
+}
