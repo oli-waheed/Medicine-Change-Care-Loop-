@@ -5,7 +5,7 @@ import threading
 from datetime import UTC, datetime
 from pathlib import Path
 
-from sqlalchemy import create_engine, event, inspect, select, text, update
+from sqlalchemy import create_engine, event, func, inspect, select, text, update
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -609,6 +609,31 @@ class PipelineStore:
             key=lambda item: item[0].current_release_date or "",
             reverse=True,
         )
+
+    def package_history_changes(
+        self, *, since: str | None, kind: str | None, offset: int, limit: int
+    ) -> tuple[int, list[tuple[PackageHistoryPairRow, PackageHistoryEventRow]]]:
+        """Recorded events of all packages, newest release first (feature 017)."""
+        with self._session() as session:
+            query = select(PackageHistoryPairRow, PackageHistoryEventRow).join(
+                PackageHistoryEventRow,
+                PackageHistoryEventRow.pair_id == PackageHistoryPairRow.pair_id,
+            )
+            if since:
+                query = query.where(PackageHistoryPairRow.current_release_date >= since)
+            if kind:
+                query = query.where(PackageHistoryEventRow.kind == kind)
+            total = session.scalar(select(func.count()).select_from(query.subquery()))
+            rows = session.execute(
+                query.order_by(
+                    PackageHistoryPairRow.current_release_date.desc(),
+                    PackageHistoryEventRow.pakkaustunnus,
+                    PackageHistoryEventRow.kind,
+                )
+                .offset(offset)
+                .limit(limit)
+            ).all()
+        return total, [(pair, event) for pair, event in rows]
 
     def shortage_captures(self) -> list[ShortageCaptureRow]:
         with self._session() as session:

@@ -3,7 +3,8 @@
      the same substance code, holder and trade name; SIM-PKG-L11 and -L21 share a
      VNR that the synthetic shortage file lists; SYN-PROD-L3 shares one substance
      and has the holder written differently; SYN-PROD-L4 has no VNR, no holder and
-     a substance without a code, whose name SYN-PROD-L5 shares. -->
+     a substance without a code, whose name SYN-PROD-L5 shares. Fictional ATC-style codes (feature 019;
+     Z is not a real ATC main group): L1 and L2 Z01AA, L3 Z01AB, L4 Z02AX, L5 none. -->
 <Perusrekisteri>
   <Versiotiedot>
     <Ajopvm>2099-02-01</Ajopvm>
@@ -79,6 +80,7 @@
   <Laakevalmiste id="SYN-PROD-L1">
     <Kauppanimi>Fictional Linkol</Kauppanimi>
     <Vahvuus>synthetic strength 10</Vahvuus>
+    <ATC-koodi listname="SIM-ATC" id="SIM-ATC-Z01AA">Z01AA</ATC-koodi>
     <Laakemuoto listname="SIM-FORM" id="SIM-F01" value="fictional form"/>
     <Myyntilupa>
       <Tila listname="SIM-AUTH" id="SIM-ACTIVE" value="synthetic active"/>
@@ -90,6 +92,7 @@
   <Laakevalmiste id="SYN-PROD-L2">
     <Kauppanimi>Fictional Linkol</Kauppanimi>
     <Vahvuus>synthetic strength 20</Vahvuus>
+    <ATC-koodi listname="SIM-ATC" id="SIM-ATC-Z01AA">Z01AA</ATC-koodi>
     <Laakemuoto listname="SIM-FORM" id="SIM-F01" value="fictional form"/>
     <Myyntilupa>
       <Tila listname="SIM-AUTH" id="SIM-ACTIVE" value="synthetic active"/>
@@ -101,6 +104,7 @@
   <Laakevalmiste id="SYN-PROD-L3">
     <Kauppanimi>Fictional Combo</Kauppanimi>
     <Vahvuus>synthetic strength 5/5</Vahvuus>
+    <ATC-koodi listname="SIM-ATC" id="SIM-ATC-Z01AB">Z01AB</ATC-koodi>
     <Laakemuoto listname="SIM-FORM" id="SIM-F01" value="fictional form"/>
     <Myyntilupa>
       <Tila listname="SIM-AUTH" id="SIM-ACTIVE" value="synthetic active"/>
@@ -112,6 +116,7 @@
   <Laakevalmiste id="SYN-PROD-L4">
     <Kauppanimi>Fictional Nocode</Kauppanimi>
     <Vahvuus>synthetic strength 1</Vahvuus>
+    <ATC-koodi listname="SIM-ATC" id="SIM-ATC-Z02AX">Z02AX</ATC-koodi>
     <Laakemuoto listname="SIM-FORM" id="SIM-F01" value="fictional form"/>
     <Myyntilupa>
       <Tila listname="SIM-AUTH" id="SIM-ACTIVE" value="synthetic active"/>

@@ -92,3 +92,12 @@ export function ShortageIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function PharmacyIcon({ className }: IconProps) {
+  return (
+    <svg {...common} className={className}>
+      <path d="M4 20.5V9l8-5.5L20 9v11.5z" />
+      <path d="M12 10.5v6M9 13.5h6" />
+    </svg>
+  );
+}

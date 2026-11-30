@@ -6,6 +6,7 @@ import {
   ChevronIcon,
   DataIcon,
   HistoryIcon,
+  PharmacyIcon,
   ShortageIcon,
 } from "./icons";
 import {
@@ -20,6 +21,7 @@ const ICONS = {
   "medicine-catalogue": CatalogueIcon,
   "medicine-shortages": ShortageIcon,
   "source-history": HistoryIcon,
+  "hospital-pharmacy": PharmacyIcon,
   "about-data": DataIcon,
 } as const;
 

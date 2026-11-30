@@ -35,10 +35,21 @@ class ApplicationConfig:
     fimea_shortages_url: str = DEFAULT_FIMEA_SHORTAGES_URL
     # None = no daily automatic update (the default when built directly, as in tests).
     daily_update_time: str | None = None
+    # Feature 017: when set, /api/v1 requires this value in the X-API-Key header.
+    api_key: str | None = None
+    # Feature 019: where the local test e-mail provider writes messages, and the
+    # app address used in digest links.
+    outbox_dir: Path | None = None
+    app_base_url: str = "http://localhost:5173"
 
     def __post_init__(self) -> None:
         if self.max_source_release_upload_bytes <= 0:
             raise ValueError("Maximum source release upload size must be positive.")
+
+    @property
+    def digest_outbox_dir(self) -> Path:
+        """Feature 019: next to the source-release captures unless set."""
+        return self.outbox_dir or self.source_release_storage_dir.parent / "outbox"
 
     @property
     def shortage_storage_dir(self) -> Path:
@@ -71,4 +82,9 @@ class ApplicationConfig:
             daily_update_time=parse_daily_update_time(
                 os.environ.get("DAILY_UPDATE_TIME", DEFAULT_DAILY_UPDATE_TIME)
             ),
+            api_key=os.environ.get("MEDICINE_API_KEY") or None,
+            outbox_dir=Path(os.environ["DIGEST_OUTBOX_DIR"])
+            if os.environ.get("DIGEST_OUTBOX_DIR")
+            else None,
+            app_base_url=os.environ.get("APP_BASE_URL", "http://localhost:5173"),
         )

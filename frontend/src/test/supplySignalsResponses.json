@@ -1,6 +1,6 @@
 {
   "/api/medicine-catalogue/packages/SIM-PKG-L11/supply-signals": {
-    "releaseId": "sha256-c706b4370a23eb2bf17cabeba6ce09e3930ea2fcf9027a316fd230982ad55485",
+    "releaseId": "sha256-380b401107d46a2bbd85143746aeadc635d5f14e3fd8471aed25187338871af9",
     "anchorPackages": ["SIM-PKG-L11"],
     "asOf": "2099-01-21",
     "notice": "Facts from Fimea's files as published, side by side. Dates and status in the shortage file are the company's report; the end date is an estimate. Nothing here is a forecast, and a medicine not listed is not shown to be available.",
@@ -117,7 +117,7 @@
     }
   },
   "/api/medicine-catalogue/packages/SIM-PKG-L12/supply-signals": {
-    "releaseId": "sha256-c706b4370a23eb2bf17cabeba6ce09e3930ea2fcf9027a316fd230982ad55485",
+    "releaseId": "sha256-380b401107d46a2bbd85143746aeadc635d5f14e3fd8471aed25187338871af9",
     "anchorPackages": ["SIM-PKG-L12"],
     "asOf": "2099-01-21",
     "notice": "Facts from Fimea's files as published, side by side. Dates and status in the shortage file are the company's report; the end date is an estimate. Nothing here is a forecast, and a medicine not listed is not shown to be available.",
@@ -210,7 +210,7 @@
     }
   },
   "/api/medicine-catalogue/packages/SIM-PKG-L41/supply-signals": {
-    "releaseId": "sha256-c706b4370a23eb2bf17cabeba6ce09e3930ea2fcf9027a316fd230982ad55485",
+    "releaseId": "sha256-380b401107d46a2bbd85143746aeadc635d5f14e3fd8471aed25187338871af9",
     "anchorPackages": ["SIM-PKG-L41"],
     "asOf": "2099-01-21",
     "notice": "Facts from Fimea's files as published, side by side. Dates and status in the shortage file are the company's report; the end date is an estimate. Nothing here is a forecast, and a medicine not listed is not shown to be available.",
@@ -277,7 +277,7 @@
     }
   },
   "/api/medicine-catalogue/products/SYN-PROD-L1/supply-signals": {
-    "releaseId": "sha256-c706b4370a23eb2bf17cabeba6ce09e3930ea2fcf9027a316fd230982ad55485",
+    "releaseId": "sha256-380b401107d46a2bbd85143746aeadc635d5f14e3fd8471aed25187338871af9",
     "anchorPackages": ["SIM-PKG-L11", "SIM-PKG-L12"],
     "asOf": "2099-01-21",
     "notice": "Facts from Fimea's files as published, side by side. Dates and status in the shortage file are the company's report; the end date is an estimate. Nothing here is a forecast, and a medicine not listed is not shown to be available.",

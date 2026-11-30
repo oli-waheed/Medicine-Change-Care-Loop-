@@ -1,0 +1,780 @@
+{
+  "overview": {
+    "pharmacy": {
+      "pharmacyId": "SIM-HOSPITAL-PHARMACY",
+      "name": "Simulated Hospital Pharmacy",
+      "recipients": ["pharmacy@sim-hospital.example.invalid"],
+      "enabled": true,
+      "updatedAt": "2026-11-21T17:35:24.874756+00:00",
+      "updatedBy": null
+    },
+    "interests": [
+      {
+        "interestId": "INT-e1a9c345b497bf70d1e1a2f347c29fe6dab4fb2a",
+        "kind": "ATC_PREFIX",
+        "value": "C01",
+        "label": "Cardiology (example): cardiac therapy, ATC C01",
+        "createdAt": "2026-11-21T17:35:24.874756+00:00",
+        "createdBy": "SYSTEM"
+      },
+      {
+        "interestId": "INT-11ad3bd8dbbb235aea3f0079a07fedcc211043eb",
+        "kind": "ATC_PREFIX",
+        "value": "L01",
+        "label": "Oncology (example): antineoplastic agents, ATC L01",
+        "createdAt": "2026-11-21T17:35:24.874756+00:00",
+        "createdBy": "SYSTEM"
+      },
+      {
+        "interestId": "INT-84b632cd693fec3f7135d8c53c74f206b857c1ea",
+        "kind": "ATC_PREFIX",
+        "value": "N01",
+        "label": "Anaesthesia and intensive care (example): anaesthetics, ATC N01",
+        "createdAt": "2026-11-21T17:35:24.874756+00:00",
+        "createdBy": "SYSTEM"
+      },
+      {
+        "interestId": "INT-be3325aa286a7d8ca57967965a0774292f49ae76",
+        "kind": "ATC_PREFIX",
+        "value": "Z01",
+        "label": "Fictional group (example): ATC Z01",
+        "createdAt": "2026-11-21T17:35:24.892031+00:00",
+        "createdBy": "OW"
+      },
+      {
+        "interestId": "INT-222fceae3895155790cff990143cf01d63ee3e71",
+        "kind": "VNR",
+        "value": "SIM-VNR-200",
+        "label": "Followed by VNR (example): SIM-VNR-200",
+        "createdAt": "2026-11-21T17:35:24.900494+00:00",
+        "createdBy": "OW"
+      }
+    ],
+    "configurationChanges": [
+      {
+        "occurredAt": "2026-11-21T17:35:24.900494+00:00",
+        "initials": "OW",
+        "action": "INTEREST_ADDED",
+        "detail": {
+          "interestId": "INT-222fceae3895155790cff990143cf01d63ee3e71",
+          "kind": "VNR",
+          "value": "SIM-VNR-200",
+          "label": "Followed by VNR (example): SIM-VNR-200"
+        }
+      },
+      {
+        "occurredAt": "2026-11-21T17:35:24.892031+00:00",
+        "initials": "OW",
+        "action": "INTEREST_ADDED",
+        "detail": {
+          "interestId": "INT-be3325aa286a7d8ca57967965a0774292f49ae76",
+          "kind": "ATC_PREFIX",
+          "value": "Z01",
+          "label": "Fictional group (example): ATC Z01"
+        }
+      }
+    ],
+    "notice": "Simulated hospital pharmacy. E-mails go to a local outbox only, and only to simulated addresses. A medicine interest is a list of medicines to monitor, not hospital stock."
+  },
+  "digests": {
+    "digests": [
+      {
+        "digestId": "DIGEST-318d750057ce548b8a320af9694b4e2712f37f81",
+        "digestDate": "2099-01-06",
+        "createdAt": "2099-01-06T05:00:00+00:00",
+        "trigger": "SCHEDULE",
+        "sourceStatus": "CURRENT",
+        "counts": {
+          "NEW": 1,
+          "CHANGED": 1,
+          "ENDED": 1,
+          "ONGOING": 0,
+          "LISTED": 0
+        }
+      },
+      {
+        "digestId": "DIGEST-7f38c15ccd958bb9dde458b74f9182fd71852e72",
+        "digestDate": "2099-01-05",
+        "createdAt": "2099-01-05T05:00:00+00:00",
+        "trigger": "SCHEDULE",
+        "sourceStatus": "CURRENT",
+        "counts": {
+          "NEW": 0,
+          "CHANGED": 0,
+          "ENDED": 0,
+          "ONGOING": 0,
+          "LISTED": 2
+        }
+      }
+    ]
+  },
+  "detail": {
+    "digestId": "DIGEST-318d750057ce548b8a320af9694b4e2712f37f81",
+    "digestDate": "2099-01-06",
+    "createdAt": "2099-01-06T05:00:00+00:00",
+    "algorithmVersion": "019.1",
+    "sourceStatus": "CURRENT",
+    "sourceProblems": [],
+    "source": {
+      "catalogueRelease": {
+        "releaseId": "sha256-294cf3cbe26322b63269c8ec590c4931eed4cd772fd562daf43e9c000eabb2d3",
+        "releaseDate": "2099-02-01"
+      },
+      "shortageFile": {
+        "captureReference": "sha256-0d33d7d5bf87f79d30151f67f237730deeac0e6e76dbe7d80e32ac39ea1fb6f5",
+        "lastRetrievedAt": "2099-01-06T05:00:00+00:00"
+      },
+      "previousShortageFile": {
+        "captureReference": "sha256-7a6cf4606881bddd1f78dfe75cf8e01abf5bbe53d03fc9fdbd8228799d3e86c3"
+      }
+    },
+    "interests": [
+      {
+        "interestId": "INT-e1a9c345b497bf70d1e1a2f347c29fe6dab4fb2a",
+        "kind": "ATC_PREFIX",
+        "value": "C01",
+        "label": "Cardiology (example): cardiac therapy, ATC C01"
+      },
+      {
+        "interestId": "INT-11ad3bd8dbbb235aea3f0079a07fedcc211043eb",
+        "kind": "ATC_PREFIX",
+        "value": "L01",
+        "label": "Oncology (example): antineoplastic agents, ATC L01"
+      },
+      {
+        "interestId": "INT-84b632cd693fec3f7135d8c53c74f206b857c1ea",
+        "kind": "ATC_PREFIX",
+        "value": "N01",
+        "label": "Anaesthesia and intensive care (example): anaesthetics, ATC N01"
+      },
+      {
+        "interestId": "INT-be3325aa286a7d8ca57967965a0774292f49ae76",
+        "kind": "ATC_PREFIX",
+        "value": "Z01",
+        "label": "Fictional group (example): ATC Z01"
+      },
+      {
+        "interestId": "INT-222fceae3895155790cff990143cf01d63ee3e71",
+        "kind": "VNR",
+        "value": "SIM-VNR-200",
+        "label": "Followed by VNR (example): SIM-VNR-200"
+      }
+    ],
+    "counts": {
+      "NEW": 1,
+      "CHANGED": 1,
+      "ENDED": 1,
+      "ONGOING": 0,
+      "LISTED": 0
+    },
+    "notice": "National shortage information reported to Fimea, for the hospital pharmacy's review. It does not show hospital stock: a medicine not listed is not shown to be available. Products with the same active substance are catalogue links only; differences in strength, form and route are shown, and nothing here says that one product can be used in place of another.",
+    "items": [
+      {
+        "itemId": "ITEM-a18b27f95f3f30cfa1c5be559a2cef23",
+        "vnr": "SIM-VNR-L31",
+        "kind": "NEW",
+        "changedColumns": [],
+        "row": {
+          "line": 3,
+          "vnr": "SIM-VNR-L31",
+          "valid": "K",
+          "unavailableFrom": "2099-01-05",
+          "endingDate": "2099-02-01",
+          "notificationDate": "2098-12-01",
+          "updated": "2099-01-04",
+          "company": "Fictional Pharma Oy"
+        },
+        "previousRow": null,
+        "packages": [
+          {
+            "pakkaustunnus": "SIM-PKG-L31",
+            "productReference": "SYN-PROD-L3",
+            "name": {
+              "state": "value",
+              "value": "Fictional Combo",
+              "attributes": {}
+            },
+            "strength": {
+              "state": "value",
+              "value": "synthetic strength 5/5",
+              "attributes": {}
+            },
+            "form": {
+              "state": "empty",
+              "value": "",
+              "attributes": {
+                "listname": "SIM-FORM",
+                "id": "SIM-F01",
+                "value": "fictional form"
+              }
+            },
+            "packageSizeText": {
+              "state": "value",
+              "value": "synthetic pack SIM-PKG-L31",
+              "attributes": {}
+            }
+          }
+        ],
+        "matchedInterests": [
+          {
+            "interestId": "INT-be3325aa286a7d8ca57967965a0774292f49ae76",
+            "kind": "ATC_PREFIX",
+            "value": "Z01",
+            "label": "Fictional group (example): ATC Z01"
+          }
+        ],
+        "sameSubstance": {
+          "certainty": "VERIFIED",
+          "basis": "Exactly the same set of active-substance codes (Aine id). Catalogue links only.",
+          "total": 0,
+          "items": []
+        },
+        "uncertain": []
+      },
+      {
+        "itemId": "ITEM-e6089b8f7500ee427a8ef4fa2d846719",
+        "vnr": "SIM-VNR-200",
+        "kind": "CHANGED",
+        "changedColumns": ["EndingDate"],
+        "row": {
+          "line": 2,
+          "vnr": "SIM-VNR-200",
+          "valid": "K",
+          "unavailableFrom": "2099-01-01",
+          "endingDate": "2099-03-31",
+          "notificationDate": "2098-12-01",
+          "updated": "2099-01-04",
+          "company": "Fictional Pharma Oy"
+        },
+        "previousRow": {
+          "line": 2,
+          "vnr": "SIM-VNR-200",
+          "valid": "K",
+          "unavailableFrom": "2099-01-01",
+          "endingDate": "2099-02-15",
+          "notificationDate": "2098-12-01",
+          "updated": "2099-01-04",
+          "company": "Fictional Pharma Oy"
+        },
+        "packages": [
+          {
+            "pakkaustunnus": "SIM-PKG-L11",
+            "productReference": "SYN-PROD-L1",
+            "name": {
+              "state": "value",
+              "value": "Fictional Linkol",
+              "attributes": {}
+            },
+            "strength": {
+              "state": "value",
+              "value": "synthetic strength 10",
+              "attributes": {}
+            },
+            "form": {
+              "state": "empty",
+              "value": "",
+              "attributes": {
+                "listname": "SIM-FORM",
+                "id": "SIM-F01",
+                "value": "fictional form"
+              }
+            },
+            "packageSizeText": {
+              "state": "value",
+              "value": "synthetic pack SIM-PKG-L11",
+              "attributes": {}
+            }
+          },
+          {
+            "pakkaustunnus": "SIM-PKG-L21",
+            "productReference": "SYN-PROD-L2",
+            "name": {
+              "state": "value",
+              "value": "Fictional Linkol",
+              "attributes": {}
+            },
+            "strength": {
+              "state": "value",
+              "value": "synthetic strength 20",
+              "attributes": {}
+            },
+            "form": {
+              "state": "empty",
+              "value": "",
+              "attributes": {
+                "listname": "SIM-FORM",
+                "id": "SIM-F01",
+                "value": "fictional form"
+              }
+            },
+            "packageSizeText": {
+              "state": "value",
+              "value": "synthetic pack SIM-PKG-L21",
+              "attributes": {}
+            }
+          }
+        ],
+        "matchedInterests": [
+          {
+            "interestId": "INT-be3325aa286a7d8ca57967965a0774292f49ae76",
+            "kind": "ATC_PREFIX",
+            "value": "Z01",
+            "label": "Fictional group (example): ATC Z01"
+          },
+          {
+            "interestId": "INT-222fceae3895155790cff990143cf01d63ee3e71",
+            "kind": "VNR",
+            "value": "SIM-VNR-200",
+            "label": "Followed by VNR (example): SIM-VNR-200"
+          }
+        ],
+        "sameSubstance": {
+          "certainty": "VERIFIED",
+          "basis": "Exactly the same set of active-substance codes (Aine id). Catalogue links only.",
+          "total": 0,
+          "items": []
+        },
+        "uncertain": [
+          "This VNR belongs to 2 product records; check which one the hospital uses."
+        ]
+      },
+      {
+        "itemId": "ITEM-1b828fc87fb5be66b7a7066059b23b7d",
+        "vnr": "SIM-VNR-L12",
+        "kind": "ENDED",
+        "changedColumns": [],
+        "row": null,
+        "previousRow": {
+          "line": 3,
+          "vnr": "SIM-VNR-L12",
+          "valid": "K",
+          "unavailableFrom": "2099-01-02",
+          "endingDate": "2099-01-20",
+          "notificationDate": "2098-12-01",
+          "updated": "2099-01-04",
+          "company": "Fictional Pharma Oy"
+        },
+        "packages": [
+          {
+            "pakkaustunnus": "SIM-PKG-L12",
+            "productReference": "SYN-PROD-L1",
+            "name": {
+              "state": "value",
+              "value": "Fictional Linkol",
+              "attributes": {}
+            },
+            "strength": {
+              "state": "value",
+              "value": "synthetic strength 10",
+              "attributes": {}
+            },
+            "form": {
+              "state": "empty",
+              "value": "",
+              "attributes": {
+                "listname": "SIM-FORM",
+                "id": "SIM-F01",
+                "value": "fictional form"
+              }
+            },
+            "packageSizeText": {
+              "state": "value",
+              "value": "synthetic pack SIM-PKG-L12",
+              "attributes": {}
+            }
+          }
+        ],
+        "matchedInterests": [
+          {
+            "interestId": "INT-be3325aa286a7d8ca57967965a0774292f49ae76",
+            "kind": "ATC_PREFIX",
+            "value": "Z01",
+            "label": "Fictional group (example): ATC Z01"
+          }
+        ],
+        "sameSubstance": {
+          "certainty": "VERIFIED",
+          "basis": "Exactly the same set of active-substance codes (Aine id). Catalogue links only.",
+          "total": 1,
+          "items": [
+            {
+              "productReference": "SYN-PROD-L2",
+              "name": {
+                "state": "value",
+                "value": "Fictional Linkol",
+                "attributes": {}
+              },
+              "strength": {
+                "state": "value",
+                "value": "synthetic strength 20",
+                "attributes": {}
+              },
+              "form": {
+                "state": "empty",
+                "value": "",
+                "attributes": {
+                  "listname": "SIM-FORM",
+                  "id": "SIM-F01",
+                  "value": "fictional form"
+                }
+              },
+              "routes": [],
+              "sameStrength": false,
+              "sameForm": true,
+              "sameRoute": true,
+              "packageCount": 1
+            }
+          ]
+        },
+        "uncertain": []
+      }
+    ],
+    "pharmacyName": "Simulated Hospital Pharmacy",
+    "recipients": ["pharmacy@sim-hospital.example.invalid"],
+    "trigger": "SCHEDULE",
+    "steps": [
+      {
+        "stepId": "STEP-d7999648e10d3a6751eb9f13eb97e31f669f68d3",
+        "itemId": "ITEM-a18b27f95f3f30cfa1c5be559a2cef23",
+        "step": "REVIEWED",
+        "department": null,
+        "initials": "AK",
+        "note": null,
+        "occurredAt": "2026-11-21T17:35:24.969007+00:00"
+      },
+      {
+        "stepId": "STEP-d20e76513d3a0b6e3a368a36c525a94eaac6bad1",
+        "itemId": "ITEM-a18b27f95f3f30cfa1c5be559a2cef23",
+        "step": "COMMUNICATED",
+        "department": "Cardiology ward 4",
+        "initials": "AK",
+        "note": "Sent by phone.",
+        "occurredAt": "2026-11-21T17:35:24.974773+00:00"
+      }
+    ],
+    "deliveries": [
+      {
+        "deliveryId": "DLV-62ee171d183bdf77a9f31abc153537c72d6a18a4",
+        "digestId": "DIGEST-318d750057ce548b8a320af9694b4e2712f37f81",
+        "recipient": "pharmacy@sim-hospital.example.invalid",
+        "status": "SENT",
+        "attempts": 1,
+        "lastAttemptAt": "2026-11-21T17:35:24.951132+00:00",
+        "sentAt": "2026-11-21T17:35:24.951132+00:00",
+        "error": null,
+        "outboxFile": "pharmacy_sim-hospital.example.invalid-72baa7525229.eml"
+      }
+    ]
+  },
+  "earlier": {
+    "digestId": "DIGEST-7f38c15ccd958bb9dde458b74f9182fd71852e72",
+    "digestDate": "2099-01-05",
+    "createdAt": "2099-01-05T05:00:00+00:00",
+    "algorithmVersion": "019.1",
+    "sourceStatus": "CURRENT",
+    "sourceProblems": [],
+    "source": {
+      "catalogueRelease": {
+        "releaseId": "sha256-294cf3cbe26322b63269c8ec590c4931eed4cd772fd562daf43e9c000eabb2d3",
+        "releaseDate": "2099-02-01"
+      },
+      "shortageFile": {
+        "captureReference": "sha256-7a6cf4606881bddd1f78dfe75cf8e01abf5bbe53d03fc9fdbd8228799d3e86c3",
+        "lastRetrievedAt": "2099-01-05T05:00:00+00:00"
+      },
+      "previousShortageFile": null
+    },
+    "interests": [
+      {
+        "interestId": "INT-e1a9c345b497bf70d1e1a2f347c29fe6dab4fb2a",
+        "kind": "ATC_PREFIX",
+        "value": "C01",
+        "label": "Cardiology (example): cardiac therapy, ATC C01"
+      },
+      {
+        "interestId": "INT-11ad3bd8dbbb235aea3f0079a07fedcc211043eb",
+        "kind": "ATC_PREFIX",
+        "value": "L01",
+        "label": "Oncology (example): antineoplastic agents, ATC L01"
+      },
+      {
+        "interestId": "INT-84b632cd693fec3f7135d8c53c74f206b857c1ea",
+        "kind": "ATC_PREFIX",
+        "value": "N01",
+        "label": "Anaesthesia and intensive care (example): anaesthetics, ATC N01"
+      },
+      {
+        "interestId": "INT-be3325aa286a7d8ca57967965a0774292f49ae76",
+        "kind": "ATC_PREFIX",
+        "value": "Z01",
+        "label": "Fictional group (example): ATC Z01"
+      },
+      {
+        "interestId": "INT-222fceae3895155790cff990143cf01d63ee3e71",
+        "kind": "VNR",
+        "value": "SIM-VNR-200",
+        "label": "Followed by VNR (example): SIM-VNR-200"
+      }
+    ],
+    "counts": {
+      "NEW": 0,
+      "CHANGED": 0,
+      "ENDED": 0,
+      "ONGOING": 0,
+      "LISTED": 2
+    },
+    "notice": "National shortage information reported to Fimea, for the hospital pharmacy's review. It does not show hospital stock: a medicine not listed is not shown to be available. Products with the same active substance are catalogue links only; differences in strength, form and route are shown, and nothing here says that one product can be used in place of another.",
+    "items": [
+      {
+        "itemId": "ITEM-4eaee40f54c9839ac5b6b68ef5060d81",
+        "vnr": "SIM-VNR-200",
+        "kind": "LISTED",
+        "changedColumns": [],
+        "row": {
+          "line": 2,
+          "vnr": "SIM-VNR-200",
+          "valid": "K",
+          "unavailableFrom": "2099-01-01",
+          "endingDate": "2099-02-15",
+          "notificationDate": "2098-12-01",
+          "updated": "2099-01-04",
+          "company": "Fictional Pharma Oy"
+        },
+        "previousRow": null,
+        "packages": [
+          {
+            "pakkaustunnus": "SIM-PKG-L11",
+            "productReference": "SYN-PROD-L1",
+            "name": {
+              "state": "value",
+              "value": "Fictional Linkol",
+              "attributes": {}
+            },
+            "strength": {
+              "state": "value",
+              "value": "synthetic strength 10",
+              "attributes": {}
+            },
+            "form": {
+              "state": "empty",
+              "value": "",
+              "attributes": {
+                "listname": "SIM-FORM",
+                "id": "SIM-F01",
+                "value": "fictional form"
+              }
+            },
+            "packageSizeText": {
+              "state": "value",
+              "value": "synthetic pack SIM-PKG-L11",
+              "attributes": {}
+            }
+          },
+          {
+            "pakkaustunnus": "SIM-PKG-L21",
+            "productReference": "SYN-PROD-L2",
+            "name": {
+              "state": "value",
+              "value": "Fictional Linkol",
+              "attributes": {}
+            },
+            "strength": {
+              "state": "value",
+              "value": "synthetic strength 20",
+              "attributes": {}
+            },
+            "form": {
+              "state": "empty",
+              "value": "",
+              "attributes": {
+                "listname": "SIM-FORM",
+                "id": "SIM-F01",
+                "value": "fictional form"
+              }
+            },
+            "packageSizeText": {
+              "state": "value",
+              "value": "synthetic pack SIM-PKG-L21",
+              "attributes": {}
+            }
+          }
+        ],
+        "matchedInterests": [
+          {
+            "interestId": "INT-be3325aa286a7d8ca57967965a0774292f49ae76",
+            "kind": "ATC_PREFIX",
+            "value": "Z01",
+            "label": "Fictional group (example): ATC Z01"
+          },
+          {
+            "interestId": "INT-222fceae3895155790cff990143cf01d63ee3e71",
+            "kind": "VNR",
+            "value": "SIM-VNR-200",
+            "label": "Followed by VNR (example): SIM-VNR-200"
+          }
+        ],
+        "sameSubstance": {
+          "certainty": "VERIFIED",
+          "basis": "Exactly the same set of active-substance codes (Aine id). Catalogue links only.",
+          "total": 0,
+          "items": []
+        },
+        "uncertain": [
+          "This VNR belongs to 2 product records; check which one the hospital uses."
+        ]
+      },
+      {
+        "itemId": "ITEM-7ef2d1bb0edce9ab476eb28ff978fd9c",
+        "vnr": "SIM-VNR-L12",
+        "kind": "LISTED",
+        "changedColumns": [],
+        "row": {
+          "line": 3,
+          "vnr": "SIM-VNR-L12",
+          "valid": "K",
+          "unavailableFrom": "2099-01-02",
+          "endingDate": "2099-01-20",
+          "notificationDate": "2098-12-01",
+          "updated": "2099-01-04",
+          "company": "Fictional Pharma Oy"
+        },
+        "previousRow": null,
+        "packages": [
+          {
+            "pakkaustunnus": "SIM-PKG-L12",
+            "productReference": "SYN-PROD-L1",
+            "name": {
+              "state": "value",
+              "value": "Fictional Linkol",
+              "attributes": {}
+            },
+            "strength": {
+              "state": "value",
+              "value": "synthetic strength 10",
+              "attributes": {}
+            },
+            "form": {
+              "state": "empty",
+              "value": "",
+              "attributes": {
+                "listname": "SIM-FORM",
+                "id": "SIM-F01",
+                "value": "fictional form"
+              }
+            },
+            "packageSizeText": {
+              "state": "value",
+              "value": "synthetic pack SIM-PKG-L12",
+              "attributes": {}
+            }
+          }
+        ],
+        "matchedInterests": [
+          {
+            "interestId": "INT-be3325aa286a7d8ca57967965a0774292f49ae76",
+            "kind": "ATC_PREFIX",
+            "value": "Z01",
+            "label": "Fictional group (example): ATC Z01"
+          }
+        ],
+        "sameSubstance": {
+          "certainty": "VERIFIED",
+          "basis": "Exactly the same set of active-substance codes (Aine id). Catalogue links only.",
+          "total": 1,
+          "items": [
+            {
+              "productReference": "SYN-PROD-L2",
+              "name": {
+                "state": "value",
+                "value": "Fictional Linkol",
+                "attributes": {}
+              },
+              "strength": {
+                "state": "value",
+                "value": "synthetic strength 20",
+                "attributes": {}
+              },
+              "form": {
+                "state": "empty",
+                "value": "",
+                "attributes": {
+                  "listname": "SIM-FORM",
+                  "id": "SIM-F01",
+                  "value": "fictional form"
+                }
+              },
+              "routes": [],
+              "sameStrength": false,
+              "sameForm": true,
+              "sameRoute": true,
+              "packageCount": 1
+            }
+          ]
+        },
+        "uncertain": []
+      }
+    ],
+    "pharmacyName": "Simulated Hospital Pharmacy",
+    "recipients": ["pharmacy@sim-hospital.example.invalid"],
+    "trigger": "SCHEDULE",
+    "steps": [],
+    "deliveries": [
+      {
+        "deliveryId": "DLV-0e9d74e75e33ca536ef2e2879f81fb44d5a3e0fb",
+        "digestId": "DIGEST-7f38c15ccd958bb9dde458b74f9182fd71852e72",
+        "recipient": "pharmacy@sim-hospital.example.invalid",
+        "status": "SENT",
+        "attempts": 1,
+        "lastAttemptAt": "2026-11-21T17:35:24.933303+00:00",
+        "sentAt": "2026-11-21T17:35:24.933303+00:00",
+        "error": null,
+        "outboxFile": "pharmacy_sim-hospital.example.invalid-c23cebb6074e.eml"
+      }
+    ]
+  },
+  "deliveries": {
+    "deliveries": [
+      {
+        "deliveryId": "DLV-62ee171d183bdf77a9f31abc153537c72d6a18a4",
+        "digestId": "DIGEST-318d750057ce548b8a320af9694b4e2712f37f81",
+        "recipient": "pharmacy@sim-hospital.example.invalid",
+        "status": "SENT",
+        "attempts": 1,
+        "lastAttemptAt": "2026-11-21T17:35:24.951132+00:00",
+        "sentAt": "2026-11-21T17:35:24.951132+00:00",
+        "error": null,
+        "outboxFile": "pharmacy_sim-hospital.example.invalid-72baa7525229.eml"
+      },
+      {
+        "deliveryId": "DLV-0e9d74e75e33ca536ef2e2879f81fb44d5a3e0fb",
+        "digestId": "DIGEST-7f38c15ccd958bb9dde458b74f9182fd71852e72",
+        "recipient": "pharmacy@sim-hospital.example.invalid",
+        "status": "SENT",
+        "attempts": 1,
+        "lastAttemptAt": "2026-11-21T17:35:24.933303+00:00",
+        "sentAt": "2026-11-21T17:35:24.933303+00:00",
+        "error": null,
+        "outboxFile": "pharmacy_sim-hospital.example.invalid-c23cebb6074e.eml"
+      }
+    ]
+  },
+  "generated": {
+    "digestId": "DIGEST-318d750057ce548b8a320af9694b4e2712f37f81",
+    "created": true,
+    "sourceStatus": "CURRENT",
+    "counts": {
+      "NEW": 1,
+      "CHANGED": 1,
+      "ENDED": 1,
+      "ONGOING": 0,
+      "LISTED": 0
+    },
+    "deliveries": [
+      {
+        "recipient": "pharmacy@sim-hospital.example.invalid",
+        "status": "SENT",
+        "attempts": 1
+      }
+    ]
+  }
+}

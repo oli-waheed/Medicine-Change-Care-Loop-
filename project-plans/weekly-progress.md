@@ -70,20 +70,23 @@ Status on 2026-11-21.
 - **Decisions** (21 Nov): T016, the backend's daily update is the only scheduler and the n8n workflow is switched off; T018, a VNR change now counts as a change.
 - **Feature 008** (21 Nov): labels for likely source clean-ups ("Spacing or letter case only", "Active-substance fields only") and an optional switch to set them aside. Approved after checking it on the real-data demo.
 - **Features 009–016** (21 Nov, evening): a faster, lighter catalogue (a real release now reads in about 12 s and 400 MB instead of 33 s and 2.3 GB); Source History with automatic quality checks of each new release; CSV exports of cases and review history; marks for what is new since the last visit; each package's change history in the catalogue; field-completeness and source-structure checks; linked records for each package and product (direction A, first feature); and supply signals, shortage and register facts side by side with no forecast (direction A, second feature). The roadmap was revised after two external reviews (direction A: medicine intelligence; direction B: simulated stock impact, needs a constitution amendment). Waiting for approval.
+- **Feature 017** (21 Nov, night): a read-only, versioned medicine intelligence API (`/api/v1`) for other software, with an optional API key. Waiting for approval.
+- **Constitution 1.2.0 and feature 019** (21 Nov, night): the team agreed to a hospital pharmacy direction. The constitution now allows one simulated hospital pharmacy, pharmacist-configured medicine interests (not stock), e-mail to simulated addresses through a local outbox only, and steps and settings recorded with initials. Feature 019 adds the Hospital Pharmacy page and a daily digest of Fimea shortage reports for the medicines the pharmacy follows, with review and communication steps. Checked on real data (68 items for the example interests). Waiting for approval.
+- **Feature 018** (21 Nov, night): portfolio release: architecture and data-flow diagrams, a 15-minute guided demo on simulated data with a tool that builds the demo database, and a limitations and safety statement. Waiting for approval.
 - **Other**: navy and green colour palette; a comparison helper (`backend/tools/compare_releases.py`) for later real releases; new gold logo; a fix for the error when a new database's first requests arrive together; GitHub Actions CI on every push; `docs/roadmap.md`, covering the course plan and a possible pharmacy direction.
 
 ### Current Status
 
-- Features 001–008 are done and approved; 009–016 wait for approval.
-- 308 backend and 96 frontend tests pass; every push is checked by CI.
+- Features 001–008 are done and approved; 009–019 wait for approval.
+- 379 backend and 134 frontend tests pass; every push is checked by CI.
 - The app runs on simulated records. Real Fimea data is kept in a separate database that is not committed.
 
 ### Next Steps
 
 1. Check the CI run on GitHub after the next push.
 2. When Fimea publishes the next release, run `backend/tools/compare_releases.py` and add the result to the validation report and the README's "remaining validation".
-3. Try features 009–016 with the real-data demo and approve them.
-4. Choose direction A or B in `docs/roadmap.md` §2 as a team, and plan 5–8 pharmacist interviews.
+3. Try features 009–019 with the guided demo (`docs/demo-guide.md`) and the real-data demo, and approve them.
+4. Plan 5–8 pharmacist interviews, including hospital pharmacists about the daily digest (`docs/roadmap.md` §2.1, §2.4).
 5. Keep this log updated every week.
 
 ## Week 49 (2026-11-30 – 2026-12-06)
@@ -92,4 +95,5 @@ Status on 2026-11-21.
 - **Second real-data validation** (30 Nov): Fimea's 2026-11-30 release was downloaded with "Check for new Fimea release" and compared with 2026-11-21; every automatic release check passed (197 changed, 10 removed, 119 new packages), and the first pair gave the same figures again. Report: `docs/validation/2026-11-30-real-release-comparison.md`.
 - **Real-data demo helper** (30 Nov): `backend/tools/make_real_demo.py` builds a separate demo database with review cases from the newest real change, using fictional records with real public package IDs (README, "Demo with review cases from real data").
 - **Start script** (30 Nov): `start.bat` starts the backend (demo, real or test data) and the frontend in two windows and opens the app.
-- Features 001–016 are done and approved.
+- **Features 017–019 merged** (30 Nov): the read-only medicine intelligence API (017), the hospital pharmacy daily digest with constitution 1.2.0 (019) and the portfolio release (018) were committed locally on 21 Nov but not pushed; the team approved them, and they were brought onto `main` after today's changes (pull request).
+- Features 001–019 are done and approved.

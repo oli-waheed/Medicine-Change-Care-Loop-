@@ -1,6 +1,6 @@
 {
   "/api/medicine-catalogue/packages/SIM-PKG-L11/links": {
-    "releaseId": "sha256-fcc91b3da409a765d3629d03120b823317b0635df1787fd31241f25f59c21e4f",
+    "releaseId": "sha256-56a97ea97d40a55bc721d6fe80bacbc18761943ad6070f44754818b8f914ab8a",
     "anchorPackages": ["SIM-PKG-L11"],
     "shortageSource": {
       "captureReference": "sha256-96a1bed9d4a2600d70f609b55e450aa306bef0692624f5c786ac3affb0b6bc37",
@@ -276,7 +276,7 @@
     ]
   },
   "/api/medicine-catalogue/packages/SIM-PKG-L41/links": {
-    "releaseId": "sha256-fcc91b3da409a765d3629d03120b823317b0635df1787fd31241f25f59c21e4f",
+    "releaseId": "sha256-56a97ea97d40a55bc721d6fe80bacbc18761943ad6070f44754818b8f914ab8a",
     "anchorPackages": ["SIM-PKG-L41"],
     "shortageSource": {
       "captureReference": "sha256-96a1bed9d4a2600d70f609b55e450aa306bef0692624f5c786ac3affb0b6bc37",
@@ -372,7 +372,7 @@
     ]
   },
   "/api/medicine-catalogue/products/SYN-PROD-L1/links": {
-    "releaseId": "sha256-fcc91b3da409a765d3629d03120b823317b0635df1787fd31241f25f59c21e4f",
+    "releaseId": "sha256-56a97ea97d40a55bc721d6fe80bacbc18761943ad6070f44754818b8f914ab8a",
     "anchorPackages": ["SIM-PKG-L11", "SIM-PKG-L12"],
     "shortageSource": {
       "captureReference": "sha256-96a1bed9d4a2600d70f609b55e450aa306bef0692624f5c786ac3affb0b6bc37",

@@ -1,0 +1,454 @@
+/* Feature 019: Hospital Pharmacy. Builds on the Source History card styles and
+   the review form styles of feature 007. Colours mark the kind of item, never
+   which item matters more. */
+
+.hospital-initials {
+  max-width: 14rem;
+  margin-top: 1rem;
+}
+
+.digest-notice {
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--navy);
+  border-radius: 8px;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.digest-card .digest-notice {
+  margin-bottom: 1rem;
+}
+
+.digest-primary {
+  border-color: var(--action-bg);
+  background: var(--action-bg);
+  color: var(--action-text);
+}
+
+.digest-primary:hover:not(:disabled) {
+  border-color: var(--action-hover-bg);
+  background: var(--action-hover-bg);
+}
+
+.digest-secondary {
+  min-height: 2.75rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--action-radius);
+  background: var(--color-surface);
+  color: var(--color-heading);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.digest-secondary:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+}
+
+.digest-secondary:focus-visible,
+.digest-pick:focus-visible,
+.digest-group summary:focus-visible,
+.hospital-page select:focus-visible,
+.settings-check input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.digest-saved {
+  margin: 0.75rem 0 0;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--status-border);
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: var(--status-bg);
+  color: var(--status-text);
+  font-weight: 600;
+}
+
+.hospital-page .history-loading,
+.hospital-page .history-error {
+  margin-top: 0.75rem;
+}
+
+/* Digest list */
+.digest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.digest-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.digest-pick {
+  display: grid;
+  gap: 0.1rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.digest-pick:hover {
+  background: var(--color-surface-muted);
+}
+
+.digest-pick--current {
+  border-color: var(--navy);
+  box-shadow: inset 0 0 0 1px var(--navy);
+  background: var(--color-surface-muted);
+}
+
+.digest-pick-date {
+  color: var(--color-heading);
+  font-weight: 700;
+}
+
+.digest-pick-counts {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.digest-problem {
+  margin: 0.4rem 0 0;
+}
+
+/* Groups and items */
+.digest-group {
+  margin-top: 1rem;
+}
+
+.digest-group summary {
+  padding: 0.35rem 0;
+  color: var(--color-heading);
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.digest-items {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.digest-item {
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-border-strong);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+
+.digest-item--new {
+  border-left-color: var(--navy);
+}
+
+.digest-item--changed {
+  border-left-color: var(--warning-accent);
+}
+
+.digest-item--ended {
+  border-left-color: var(--green);
+}
+
+.digest-item-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.75rem;
+}
+
+.digest-item-heading h4 {
+  margin: 0 auto 0 0;
+  color: var(--color-heading);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.digest-vnr {
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+.digest-matched,
+.digest-packages {
+  margin: 0.45rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.digest-chip {
+  display: inline-block;
+  margin: 0.1rem 0.3rem 0.1rem 0;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.digest-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0.7rem 0 0;
+}
+
+.digest-facts dt {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.digest-facts dd {
+  margin: 0.1rem 0 0;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.digest-fact--wide {
+  grid-column: span 2;
+}
+
+.digest-fact--changed dd strong {
+  color: var(--color-heading);
+}
+
+.digest-before {
+  color: var(--before-label);
+  text-decoration: line-through;
+}
+
+.digest-note {
+  margin: 0.7rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.digest-item .history-note {
+  margin: 0.7rem 0 0;
+}
+
+.digest-table-wrap {
+  max-width: 100%;
+  margin-top: 0.7rem;
+  overflow-x: auto;
+}
+
+.digest-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.digest-caption {
+  margin: 0.7rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.digest-caption + .digest-table-wrap {
+  margin-top: 0.35rem;
+}
+
+.digest-table th,
+.digest-table td {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  text-align: left;
+  vertical-align: top;
+}
+
+.digest-table thead th {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.digest-ref {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.digest-same {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* "Differs" is information, not a warning: the same neutral style, bolder. */
+.digest-same--yes {
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+.digest-same--no {
+  border-color: var(--navy);
+  background: var(--color-surface-muted);
+  color: var(--navy);
+}
+
+.digest-delivery-error {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--error-text);
+  font-size: 0.8rem;
+}
+
+.digest-item .review-history {
+  margin-top: 0.75rem;
+}
+
+.digest-item > .digest-secondary {
+  margin-top: 0.75rem;
+}
+
+.digest-step-form {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+.digest-step-fields {
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+}
+
+@media (width < 520px) {
+  .digest-item {
+    padding: 0.8rem 0.75rem;
+  }
+}
+
+@media (width < 640px) {
+  .digest-step-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Interests and settings */
+.interest-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.interest-list li {
+  display: grid;
+  grid-template-columns: 11rem 6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.interest-kind {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.interest-value {
+  color: var(--color-heading);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.interest-label {
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+@media (width < 760px) {
+  .interest-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .interest-label {
+    grid-column: 1 / -1;
+  }
+
+  .interest-list li .digest-secondary {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+.interest-add {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 9rem) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+@media (width < 760px) {
+  .interest-add {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+  }
+
+  .interest-add .review-action {
+    justify-self: start;
+  }
+}
+
+.hospital-page select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.4rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.settings-fields {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 36rem;
+}
+
+.settings-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+.settings-check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--green-strong);
+}

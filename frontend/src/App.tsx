@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import AppShell from "./app/AppShell";
 import { documentTitle, pageForPath, useCurrentPath } from "./app/navigation";
 import AboutDataPage from "./pages/about-data/AboutDataPage";
+import HospitalPharmacyPage from "./pages/hospital-pharmacy/HospitalPharmacyPage";
 import MedicineCataloguePage from "./pages/medicine-catalogue/MedicineCataloguePage";
 import MedicineShortagesPage from "./pages/medicine-shortages/MedicineShortagesPage";
 import NotFoundPage from "./pages/not-found/NotFoundPage";
@@ -21,6 +22,7 @@ function App() {
       {page === "medicine-catalogue" && <MedicineCataloguePage />}
       {page === "medicine-shortages" && <MedicineShortagesPage />}
       {page === "source-history" && <SourceHistoryPage />}
+      {page === "hospital-pharmacy" && <HospitalPharmacyPage />}
       {page === "about-data" && <AboutDataPage />}
       {page === "not-found" && <NotFoundPage />}
     </AppShell>

@@ -112,6 +112,25 @@ def test_api_offers_no_operation_that_changes_or_closes_cases():
         # Feature 016: shortage and register facts side by side (read-only, no forecast).
         ("GET", "/api/medicine-catalogue/packages/{pakkaustunnus}/supply-signals"),
         ("GET", "/api/medicine-catalogue/products/{product_reference}/supply-signals"),
+        # Feature 017: the versioned read-only intelligence API (contracts/intelligence-api.md).
+        ("GET", "/api/v1"),
+        ("GET", "/api/v1/vnr/{vnr}"),
+        ("GET", "/api/v1/packages/{pakkaustunnus}"),
+        ("GET", "/api/v1/changes"),
+        ("GET", "/api/v1/shortages"),
+        ("GET", "/api/v1/quality-checks"),
+        # Feature 019 (constitution 1.2.0): the simulated hospital pharmacy. Settings and
+        # interests are recorded with initials; digests and steps are stored once and
+        # never change a review case; e-mail goes to a local outbox only.
+        ("GET", "/api/hospital-pharmacy"),
+        ("PUT", "/api/hospital-pharmacy"),
+        ("POST", "/api/hospital-pharmacy/interests"),
+        ("DELETE", "/api/hospital-pharmacy/interests/{interest_id}"),
+        ("GET", "/api/hospital-pharmacy/digests"),
+        ("GET", "/api/hospital-pharmacy/digests/{digest_id}"),
+        ("POST", "/api/hospital-pharmacy/digests/generate"),
+        ("POST", "/api/hospital-pharmacy/digests/{digest_id}/items/{item_id}/steps"),
+        ("GET", "/api/hospital-pharmacy/deliveries"),
     }
 
 

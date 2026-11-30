@@ -9,6 +9,7 @@ from ..config import ApplicationConfig
 from ..services.daily_updates import DailyUpdateScheduler, local_now
 from ..services.latest_release_check import status_response
 from ..services.medicine_shortages import update_status_response
+from ..workflows.hospital_digest import generate_and_deliver
 from ..workflows.release_quality import backfill_release_pairs
 from .latest_release_check import latest_release_check, start_latest_release_check
 from .medicine_shortages import shortage_update, start_shortage_update
@@ -31,11 +32,17 @@ def run_daily_jobs(app: FastAPI) -> dict:
     basic_register = status_response(check.status())
     # Features 010 and 013: complete release pairs without a check or history.
     added = backfill_release_pairs(app.state.store)
+    # Feature 019: the hospital pharmacy's digest, after the sources are updated.
+    try:
+        digest = generate_and_deliver(app, trigger="SCHEDULE")
+    except Exception as error:  # noqa: BLE001 - recorded in the run's outcome
+        digest = {"error": str(error)}
     return {
         "shortages": shortages,
         "basicRegister": basic_register,
         "qualityChecksAdded": added["qualityChecks"],
         "packageHistoriesAdded": added["packageHistories"],
+        "hospitalDigest": digest,
     }
 
 

@@ -14,6 +14,15 @@ The same validated release can be browsed in a read-only Medicine Catalogue, and
 
 The project focuses on traceability, evidence quality, and pharmacist-led review.
 
+## Documentation
+
+- [Architecture and data flow](docs/architecture.md): diagrams of the system, the release and shortage pipelines, the review loop and the hospital digest; code map and design decisions.
+- [Guided demo](docs/demo-guide.md): a 15-minute walk-through on simulated data, built with `backend/tools/demo_data.py`.
+- [Limitations and safety statement](docs/limitations-and-safety.md): what the prototype does and does not do.
+- [Roadmap](docs/roadmap.md) and the project [constitution](.specify/memory/constitution.md).
+
+![Open review case with before and after values (simulated data)](docs/images/demo-review-case.png)
+
 ## Key Features
 
 - Retrieve the Fimea Basic Register XML source and Fimea's open shortage data.
@@ -34,6 +43,7 @@ The project focuses on traceability, evidence quality, and pharmacist-led review
 - See the medicine shortages reported to Fimea, matched to catalogue packages by VNR, on a Medicine Shortages page with an update button; the backend updates the shortage data and the Basic Register automatically every day (feature 006).
 - Record a pharmacist's review on any case (In progress, Reviewed – no action needed, Reviewed – follow-up needed, or reopen), with initials, a note and a kept history; and create review cases when a shortage starts, changes or ends for a package of a simulated record (feature 007).
 - See at a glance which cases are likely Fimea data clean-ups ("Spacing or letter case only", "Active-substance fields only") and set them aside for the moment if you choose; nothing is hidden or closed automatically (feature 008).
+- Give a simulated hospital pharmacy a daily medicine availability digest: Fimea shortage reports for the medicines its pharmacists follow (ATC prefixes, active-substance codes, VNRs), sorted into new, changed, ended and ongoing, with other products of the same active substance and how they differ; pharmacists record review and communication steps with initials, and the digest is e-mailed to simulated addresses through a local outbox only (feature 019, constitution 1.2.0).
 - Store an unchanged daily download only once, recording each retrieval time.
 - Provide APIs for review cases and review steps, change processing outcomes, the medicine catalogue, shortage data and the update status.
 
@@ -72,12 +82,13 @@ A source-data change does not automatically mean that there is a clinically sign
 
 ## Application Interface
 
-The frontend is a light-themed review workspace in the approved navy and teal design. A sidebar holds the project logo (a gold bird, crescent and bowl of Hygieia, `frontend/src/assets/brand-logo.png`) and product name, links to the four pages, the Fimea attribution with the CC BY 4.0 licence link, and the application version once `frontend/package.json` has a real version (the placeholder `0.0.0` is hidden). The sidebar is persistent from 1024 px wide, collapses to an icon rail with a **Sidebar** toggle on tablets, and opens from a **Menu** button on phones.
+The frontend is a light-themed review workspace in the approved navy and green design. A sidebar holds the project logo (a gold bird, crescent and bowl of Hygieia, `frontend/src/assets/brand-logo.png`) and product name, links to the six pages, the Fimea attribution with the CC BY 4.0 licence link, and the application version once `frontend/package.json` has a real version (the placeholder `0.0.0` is hidden). The sidebar is persistent from 1024 px wide, collapses to an icon rail with a **Sidebar** toggle on tablets, and opens from a **Menu** button on phones.
 
 - **Open Review Cases** (`/`): a searchable case queue (by medicine name, identifier, change summary or status; arrow keys move between cases) and the selected case. Release and shortage cases share the queue. Each case has a **Review** section: the reviewer's initials, a note, the steps allowed from the current status, and the case's history. Reviewed cases leave the queue and are shown with **Show reviewed cases** (feature 007). Likely source clean-ups carry a label, and **Set aside likely source clean-ups** takes them out of the list until you turn it off (feature 008). **Cases (CSV)** and **Review history (CSV)** download every case and every review step; the files use semicolons and open in columns in Excel with Finnish settings (feature 011). Cases created since this browser's previous visit are marked **New since last visit**, with **Mark all as seen** (feature 012; kept in the browser only, nothing is sent).
 - **Medicine Catalogue** (`/medicine-catalogue`): packages, products and active substances of the active validated release as the source records them; search, filters, package and product records with provenance, and a two-product comparison (feature 004).
 - **Medicine Shortages** (`/medicine-shortages`): the shortages in Fimea's open shortage file, in the file's order and as published, with the matching catalogue packages by VNR; search, a status filter, the **Update shortage data** button and the daily update's last run (feature 006).
 - **Source History** (`/source-history`): every stored Basic Register release and shortage file with downloads, size and checksum, and the automatic quality check of each new release (order, package IDs kept, removed and changed packages, likely clean-ups); read-only (feature 010).
+- **Hospital Pharmacy** (`/hospital-pharmacy`): the simulated hospital pharmacy's daily digests, each item's published shortage row, matched interests and same-substance products, the steps recorded on it (**Record a step**: Reviewed, Communicated to a department, No communication needed), **Generate today’s digest**, the medicine interests, the settings (name, simulated recipients, daily e-mail on or off), the e-mail deliveries and the recorded changes. Your initials are recorded with every step and change (feature 019).
 - **About the Data** (`/about-data`): simulated records, the Fimea data sources and licence, attribution, limitations, and the **Check for new Fimea release** button (feature 005).
 - Any other address shows **Page not found**.
 
@@ -132,6 +143,37 @@ Current API endpoints include:
 | GET | `/api/exports/review-history.csv` | Every review step of every case as CSV (feature 011) |
 | GET | `/api/source-history` | Stored Basic Register releases and shortage files, and the automatic release quality checks (feature 010) |
 
+### Medicine intelligence API (feature 017)
+
+A versioned, read-only interface for other software, for example a pharmacy system asking at dispensing time "any recent change or shortage for this VNR?". It answers about medicines only, never about patients. Every answer names the Fimea release and shortage file it used, with licence and attribution.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/v1` | Endpoints, authentication and sources in use |
+| GET | `/api/v1/vnr/{vnr}` | Packages with this VNR, shortage status and rows, recent changes |
+| GET | `/api/v1/packages/{pakkaustunnus}` | Package fields, recent changes, supply facts, link counts |
+| GET | `/api/v1/changes` | All recorded package changes (`since`, `kind`, `page`, `pageSize`) |
+| GET | `/api/v1/shortages` | Shortage rows as published with catalogue packages (`vnr`, `valid`, paging) |
+| GET | `/api/v1/quality-checks` | Release quality checks |
+
+Set `MEDICINE_API_KEY` to require the key in an `X-API-Key` header; without it the API is open, as suits a local prototype. Contract: [specs/017-medicine-intelligence-api/contracts/intelligence-api.md](specs/017-medicine-intelligence-api/contracts/intelligence-api.md).
+
+### Hospital pharmacy (feature 019)
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/hospital-pharmacy` | The simulated pharmacy, its medicine interests and recorded changes |
+| PUT | `/api/hospital-pharmacy` | Change name, recipients (simulated addresses only) and the daily e-mail switch, with initials |
+| POST | `/api/hospital-pharmacy/interests` | Add a medicine interest (`ATC_PREFIX`, `SUBSTANCE_CODE`, `VNR`) with initials |
+| DELETE | `/api/hospital-pharmacy/interests/{interestId}?initials=` | Remove an interest |
+| GET | `/api/hospital-pharmacy/digests` | Digests, newest first |
+| GET | `/api/hospital-pharmacy/digests/{digestId}` | One digest with its steps and deliveries |
+| POST | `/api/hospital-pharmacy/digests/generate` | Make today's digest now (stored once) and deliver it |
+| POST | `/api/hospital-pharmacy/digests/{digestId}/items/{itemId}/steps` | Record Reviewed, Communicated (with department) or No communication needed (with note) |
+| GET | `/api/hospital-pharmacy/deliveries` | E-mail delivery status per digest and recipient |
+
+Contract: [specs/019-hospital-pharmacy-digest/contracts/hospital-pharmacy-api.md](specs/019-hospital-pharmacy-digest/contracts/hospital-pharmacy-api.md).
+
 ### API Documentation
 
 These links work only on your own computer while the backend is running:
@@ -160,7 +202,7 @@ To load the latest release by hand, press **Check for new Fimea release** on Abo
 
 ### Daily automatic update (feature 006)
 
-While the backend runs, it downloads Fimea's shortage file (`Shortages.txt`) and then checks the Basic Register once a day from `DAILY_UPDATE_TIME` (default 06:00 local time). If the backend starts after that time, it runs at once; each day's run is recorded, so a restart does not repeat it. Shortage files are stored once per content in a `shortages` folder next to the source-release captures. The Medicine Shortages page also has an **Update shortage data** button. The n8n workflow is switched off, so the file is downloaded once a day. After the downloads it completes any release pair that has no quality check (feature 010) or package history (feature 013) yet: at most three pairs per run, about 40 seconds each with real releases.
+While the backend runs, it downloads Fimea's shortage file (`Shortages.txt`) and then checks the Basic Register once a day from `DAILY_UPDATE_TIME` (default 06:00 local time). If the backend starts after that time, it runs at once; each day's run is recorded, so a restart does not repeat it. Shortage files are stored once per content in a `shortages` folder next to the source-release captures. The Medicine Shortages page also has an **Update shortage data** button. The n8n workflow is switched off, so the file is downloaded once a day. After the downloads it completes any release pair that has no quality check (feature 010) or package history (feature 013) yet: at most three pairs per run, about 40 seconds each with real releases. Last, it makes the hospital pharmacy's daily digest and writes its e-mails to the local outbox (feature 019).
 
 ## Data Source and Licence
 
@@ -186,6 +228,7 @@ The following boundaries apply:
 - The system does not make autonomous clinical decisions.
 - Pharmacists remain responsible for reviewing and assessing the presented information. Only a pharmacist's recorded review step changes a case's status; nothing changes it automatically, and the history is never edited.
 - Source-data changes are not automatically considered clinically significant.
+- The hospital pharmacy (feature 019) is simulated. Its medicine interests are lists to monitor, not stock; its digest does not show hospital stock, ranks nothing and never names one product as usable in place of another. E-mails go only to simulated addresses and only to a local outbox folder.
 - Evidence classifications and source provenance are preserved to support transparent review.
 
 ## Running the Project Locally
@@ -247,11 +290,18 @@ Cases, case status events (with the reviewer's initials and note), the source-re
 | `SOURCE_RELEASE_STORAGE_DIR` | `backend/data/source-releases` | Immutable raw-release captures. |
 | `SIMULATED_MEDICATION_RECORDS_PATH` | `backend/seed/simulated-medication-records.json` | Fictional medication records used for matching. Without this file no cases can be created. |
 | `MAX_SOURCE_RELEASE_UPLOAD_BYTES` | `262144000` | Upload and download size limit. |
+| `MEDICINE_API_KEY` | not set | When set, `/api/v1` requires it in the `X-API-Key` header (feature 017). |
+| `DIGEST_OUTBOX_DIR` | `backend/data/outbox` | Folder where the hospital pharmacy's digest e-mails are written as `.eml` files (feature 019). |
+| `APP_BASE_URL` | `http://localhost:5173` | Address of the frontend, used for the link in the digest e-mail (feature 019). |
 | `FIMEA_RELEASE_URL` | `https://data.pilvi.fimea.fi/avoin-data/Perusrekisteri.xml` | Basic Register address used by "Check for new Fimea release" (feature 005) and the daily update (feature 006); the n8n workflow's address. |
 | `FIMEA_SHORTAGES_URL` | `https://data.pilvi.fimea.fi/avoin-data/Shortages.txt` | Fimea's open-data shortage file (feature 006). |
 | `DAILY_UPDATE_TIME` | `06:00` | Local time of the daily automatic update of the shortage file and the Basic Register; `off` disables it. |
 
 `backend/data/` is git-ignored. Delete it to start from an empty state; the schema is created automatically. New nullable columns are added to an existing database automatically (feature 007 added the reviewer's initials and note); other schema changes are not migrated, so after such a change delete `backend/data/` once.
+
+#### Demo data
+
+`python backend/tools/demo_data.py` builds a demo database in `backend/data/demo/` from the simulated fixtures, through the app's own workflows: two compared releases, two shortage files and a hospital pharmacy digest. The [guided demo](docs/demo-guide.md) shows how to start the backend on it (feature 018).
 
 #### Running with real Fimea data
 
@@ -327,7 +377,7 @@ From the project root:
 python -m pytest
 ```
 
-Expected: `356 passed`. Lint and format checks run from the `backend` folder, where Ruff's settings live:
+Expected: `379 passed`. Lint and format checks run from the `backend` folder, where Ruff's settings live:
 
 ```powershell
 cd backend
@@ -343,7 +393,7 @@ From the frontend directory:
 npx vitest run
 ```
 
-Expected: `Tests  128 passed (128)`. (`npm run test` without arguments stays in watch mode; in PowerShell, `npm run test -- --run` may not pass `--run` through, so `npx vitest run` is the reliable form.)
+Expected: `Tests  134 passed (134)`. (`npm run test` without arguments stays in watch mode; in PowerShell, `npm run test -- --run` may not pass `--run` through, so `npx vitest run` is the reliable form.)
 
 Lint and format checks:
 
@@ -374,6 +424,7 @@ Medicine-Change-Care-Loop/
 |   |   +-- services/
 |   |   +-- workflows/
 |   +-- seed/
+|   +-- tools/
 |   +-- pyproject.toml
 |
 +-- frontend/
@@ -395,10 +446,16 @@ Medicine-Change-Care-Loop/
 |   +-- integration/
 |
 +-- specs/
-|   +-- 001-ingestion-case-pipeline/ ... 006-medicine-shortages/
+|   +-- 001-ingestion-case-pipeline/ ... 019-hospital-pharmacy-digest/
 +-- project-plans/
 +-- docs/
 |   +-- development-notes/
+|   +-- images/
+|   +-- validation/
+|   +-- architecture.md
+|   +-- demo-guide.md
+|   +-- limitations-and-safety.md
+|   +-- roadmap.md
 |
 +-- README.md
 ```
@@ -423,12 +480,15 @@ Medicine-Change-Care-Loop/
 | 014 Completeness, structure and shortage coverage | [spec](specs/014-completeness-structure-coverage/spec.md) | done (approved 2026-11-30) |
 | 015 Medicine change impact explorer | [spec](specs/015-medicine-impact-explorer/spec.md) | done (approved 2026-11-30) |
 | 016 Supply signals | [spec](specs/016-supply-signals/spec.md) | done (approved 2026-11-30) |
+| 017 Medicine intelligence API | [spec](specs/017-medicine-intelligence-api/spec.md) | done (approved 2026-11-30) |
+| 018 Portfolio release | [spec](specs/018-portfolio-release/spec.md) | done (approved 2026-11-30) |
+| 019 Hospital pharmacy daily digest | [spec](specs/019-hospital-pharmacy-digest/spec.md) | done (approved 2026-11-30) |
 
-The implementation includes source-release ingestion, source-data normalization, evidence preservation, change detection per package, matching outcomes, review-case generation, backend API endpoints, an n8n ingestion workflow, and a frontend review workspace. Feature 002 ([specs/002-case-review-readability](specs/002-case-review-readability/spec.md)) improved the readability of the review page; feature 003 ([specs/003-app-shell-and-themes](specs/003-app-shell-and-themes/spec.md)) added the application shell, About the Data, case search and separate review layouts; feature 004 ([specs/004-interactive-medicine-catalogue](specs/004-interactive-medicine-catalogue/spec.md)) added the read-only Medicine Catalogue and its API under `/api/medicine-catalogue`; feature 005 ([specs/005-fimea-release-check](specs/005-fimea-release-check/spec.md)) added "Check for new Fimea release" on About the Data; feature 006 ([specs/006-medicine-shortages](specs/006-medicine-shortages/spec.md)) added Medicine Shortages and the daily automatic update; feature 007 ([specs/007-care-loop-review-and-shortage-cases](specs/007-care-loop-review-and-shortage-cases/spec.md)) added recorded reviews and shortage review cases; feature 008 ([specs/008-source-cleanup-labels](specs/008-source-cleanup-labels/spec.md)) added labels for likely source clean-ups; feature 009 ([specs/009-faster-lighter-catalogue](specs/009-faster-lighter-catalogue/spec.md)) made reading a release about three times faster and five times lighter; feature 010 ([specs/010-source-history-and-quality-checks](specs/010-source-history-and-quality-checks/spec.md)) added Source History and automatic release quality checks; feature 011 ([specs/011-csv-exports](specs/011-csv-exports/spec.md)) added CSV exports of cases and review history; feature 012 ([specs/012-new-since-last-visit](specs/012-new-since-last-visit/spec.md)) marks what is new since the browser's previous visit; feature 013 ([specs/013-package-timeline](specs/013-package-timeline/spec.md)) added each package's change history to the catalogue; feature 014 ([specs/014-completeness-structure-coverage](specs/014-completeness-structure-coverage/spec.md)) added field-completeness and source-structure checks and states on Medicine Shortages that an unlisted medicine is not shown to be available; feature 015 ([specs/015-medicine-impact-explorer](specs/015-medicine-impact-explorer/spec.md)) shows each package's and product's linked records; feature 016 ([specs/016-supply-signals](specs/016-supply-signals/spec.md)) adds supply signals.
+The implementation includes source-release ingestion, source-data normalization, evidence preservation, change detection per package, matching outcomes, review-case generation, backend API endpoints, an n8n ingestion workflow, and a frontend review workspace. Feature 002 ([specs/002-case-review-readability](specs/002-case-review-readability/spec.md)) improved the readability of the review page; feature 003 ([specs/003-app-shell-and-themes](specs/003-app-shell-and-themes/spec.md)) added the application shell, About the Data, case search and separate review layouts; feature 004 ([specs/004-interactive-medicine-catalogue](specs/004-interactive-medicine-catalogue/spec.md)) added the read-only Medicine Catalogue and its API under `/api/medicine-catalogue`; feature 005 ([specs/005-fimea-release-check](specs/005-fimea-release-check/spec.md)) added "Check for new Fimea release" on About the Data; feature 006 ([specs/006-medicine-shortages](specs/006-medicine-shortages/spec.md)) added Medicine Shortages and the daily automatic update; feature 007 ([specs/007-care-loop-review-and-shortage-cases](specs/007-care-loop-review-and-shortage-cases/spec.md)) added recorded reviews and shortage review cases; feature 008 ([specs/008-source-cleanup-labels](specs/008-source-cleanup-labels/spec.md)) added labels for likely source clean-ups; feature 009 ([specs/009-faster-lighter-catalogue](specs/009-faster-lighter-catalogue/spec.md)) made reading a release about three times faster and five times lighter; feature 010 ([specs/010-source-history-and-quality-checks](specs/010-source-history-and-quality-checks/spec.md)) added Source History and automatic release quality checks; feature 011 ([specs/011-csv-exports](specs/011-csv-exports/spec.md)) added CSV exports of cases and review history; feature 012 ([specs/012-new-since-last-visit](specs/012-new-since-last-visit/spec.md)) marks what is new since the browser's previous visit; feature 013 ([specs/013-package-timeline](specs/013-package-timeline/spec.md)) added each package's change history to the catalogue; feature 014 ([specs/014-completeness-structure-coverage](specs/014-completeness-structure-coverage/spec.md)) added field-completeness and source-structure checks and states on Medicine Shortages that an unlisted medicine is not shown to be available; feature 015 ([specs/015-medicine-impact-explorer](specs/015-medicine-impact-explorer/spec.md)) shows each package's and product's linked records; feature 016 ([specs/016-supply-signals](specs/016-supply-signals/spec.md)) adds supply signals; feature 017 ([specs/017-medicine-intelligence-api](specs/017-medicine-intelligence-api/spec.md)) adds the read-only medicine intelligence API; feature 018 ([specs/018-portfolio-release](specs/018-portfolio-release/spec.md)) adds the architecture, demo and safety documents and the demo-data tool; feature 019 ([specs/019-hospital-pharmacy-digest](specs/019-hospital-pharmacy-digest/spec.md)) adds the simulated hospital pharmacy's daily digest, after the constitution was amended to version 1.2.0 with the team's agreement.
 
 Verification:
 
-- 360 backend tests and 128 frontend tests pass. They include guards that keep all test and demo data simulated and that keep the view and workflow free of clinical decisions.
+- 383 backend tests and 134 frontend tests pass. They include guards that keep all test and demo data simulated and that keep the view and workflow free of clinical decisions.
 - The end-to-end acceptance run passed all 10 steps; the results are recorded in [quickstart.md](specs/001-ingestion-case-pipeline/quickstart.md#acceptance-results-t034).
 
 One real Basic Register release (2026-10-06) and one real shortage file (2026-11-20) have been loaded and checked ([004 research.md](specs/004-interactive-medicine-catalogue/research.md), [006 spec.md](specs/006-medicine-shortages/spec.md)). Two real releases (2026-10-06 and 2026-11-21) were compared on 2026-11-21: the order was strictly increasing and no `Pakkaustunnus` repeated within a release ([validation report](docs/validation/2026-11-21-real-release-comparison.md)). A second pair (2026-11-21 and 2026-11-30) was compared on 2026-11-30: every automatic release check passed, with 197 changed, 10 removed and 119 new packages, and the first pair gave the same figures again ([second validation report](docs/validation/2026-11-30-real-release-comparison.md)). Before relying on live Fimea data, the remaining validation is to keep repeating this on later releases, which the daily update collects, with `backend/tools/compare_releases.py`, and to check the current Fimea XSD (the XML declares `Perusrekisteri_Fimea_2022.xsd`, which the project does not have; until then each release's structure is compared with the previous one, feature 014) ([research.md](specs/001-ingestion-case-pipeline/research.md)).
