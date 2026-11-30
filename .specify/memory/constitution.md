@@ -7,7 +7,7 @@ Added requirements: Explicit convergence review; task completion evidence;
 separation of implementation, verification, and acceptance
 Removed sections: none
 Safety and project scope: unchanged
-Deferred items: TODO(RATIFICATION_DATE): confirm the original team adoption date before formal ratification.
+Deferred items: none (ratification date confirmed by the team: 2026-10-06).
 -->
 
 # Medicine Change Care Loop Constitution
@@ -110,4 +110,4 @@ Versioning policy:
 - Reviewers must verify that decisions, documentation, and evidence are traceable to the current project goals.
 - Unresolved conflicts, assumptions, or missing evidence must be explicitly documented and addressed before the next phase.
 
-**Version**: 1.1.1 | **Ratified**: TODO(RATIFICATION_DATE): confirm the original team adoption date | **Last Amended**: 2026-11-04
+**Version**: 1.1.1 | **Ratified**: 2026-10-06 | **Last Amended**: 2026-11-04
