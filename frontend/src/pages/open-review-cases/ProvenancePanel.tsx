@@ -1,6 +1,7 @@
 import type { OpenReviewCase, SourceEvidence } from "./openReviewCases";
 import EvidenceClassificationLabel from "./evidence/EvidenceClassificationLabel";
 import { SourceValueDisplay } from "./evidence/SourceValueDisplay";
+import TechnicalDetails from "./evidence/TechnicalDetails";
 import TimestampDisplay from "./evidence/TimestampDisplay";
 
 function SourceCard({
@@ -24,46 +25,17 @@ function SourceCard({
           <dd>{evidence.sourceName}</dd>
         </div>
         <div>
-          <dt>Release reference</dt>
-          <dd>
-            <SourceValueDisplay field={evidence.releaseReference} />
-          </dd>
-        </div>
-        <div>
           <dt>Release date</dt>
           <dd>
             <SourceValueDisplay field={evidence.releaseDate} />
           </dd>
         </div>
-        <div>
-          <dt>Raw file</dt>
-          <dd className="monospace-value">
-            {evidence.fileName ?? "Unknown"}
-            {evidence.evidenceAvailable === false && (
-              <span className="evidence-missing"> (no longer stored)</span>
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt>Checksum</dt>
-          <dd className="monospace-value">{evidence.checksum ?? "Unknown"}</dd>
-        </div>
-        <div>
-          <dt>Record locator</dt>
-          <dd className="monospace-value">
-            {evidence.recordLocator ??
-              (recordAbsent ? "Not in this release" : "Unknown")}
-          </dd>
-        </div>
-        <div>
-          <dt>Retrieved at</dt>
-          <dd>
-            <TimestampDisplay
-              value={evidence.retrievedAt}
-              fallback="Not captured"
-            />
-          </dd>
-        </div>
+        {evidence.evidenceAvailable === false && (
+          <div>
+            <dt>Stored file</dt>
+            <dd className="evidence-missing">No longer stored</dd>
+          </div>
+        )}
         <div>
           <dt>Evidence classification</dt>
           <dd>
@@ -78,6 +50,47 @@ function SourceCard({
           </dd>
         </div>
       </dl>
+      <TechnicalDetails>
+        <dl>
+          <div>
+            <dt>Release reference</dt>
+            <dd>
+              <SourceValueDisplay field={evidence.releaseReference} />
+            </dd>
+          </div>
+          <div>
+            <dt>Raw file</dt>
+            <dd className="monospace-value">
+              {evidence.fileName ?? "Unknown"}
+              {evidence.evidenceAvailable === false && (
+                <span className="evidence-missing"> (no longer stored)</span>
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>Checksum</dt>
+            <dd className="monospace-value">
+              {evidence.checksum ?? "Unknown"}
+            </dd>
+          </div>
+          <div>
+            <dt>Record locator</dt>
+            <dd className="monospace-value">
+              {evidence.recordLocator ??
+                (recordAbsent ? "Not in this release" : "Unknown")}
+            </dd>
+          </div>
+          <div>
+            <dt>Retrieved at</dt>
+            <dd>
+              <TimestampDisplay
+                value={evidence.retrievedAt}
+                fallback="Not captured"
+              />
+            </dd>
+          </div>
+        </dl>
+      </TechnicalDetails>
       {evidence.note && <p className="evidence-note">{evidence.note}</p>}
     </section>
   );
@@ -93,7 +106,9 @@ export function SourceOrder({ reviewCase }: { reviewCase: OpenReviewCase }) {
           classification={reviewCase.sourceOrder.evidenceClass}
         />
       </p>
-      <p className="evidence-note">{reviewCase.sourceOrder.basis}</p>
+      <TechnicalDetails summary="How the order was decided">
+        <p className="evidence-note">{reviewCase.sourceOrder.basis}</p>
+      </TechnicalDetails>
     </div>
   );
 }

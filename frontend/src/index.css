@@ -1,9 +1,11 @@
 /*
  * Design tokens for Medicine Change Care Loop (feature 003, colours revised
- * 2026-11-21). Light theme only. Palette: health-information navy #014178,
- * pharmacy green #2DAF35, the logo's gold, page background #F3F6F7, surface
- * #FFFFFF, amber #D69B35, error #B74747; Inter / system sans-serif; monospace
- * only for identifiers, checksums and technical evidence.
+ * 2026-11-21 and 2026-11-30). Light theme only. Palette: deep teal #0C4A4A
+ * (sidebar, headings), teal #0E6B63 (actions, focus), pharmacy green #2DAF35
+ * and #1C7F27 for "current" source values, the logo's gold, mint-grey page
+ * background #E8F1F0, surface #FFFFFF, amber #D69B35, error #B74747; Inter /
+ * system sans-serif; monospace only for identifiers, checksums and technical
+ * evidence. Every text colour meets WCAG AA (4.5:1) on its background.
  *
  * Bright green #2DAF35 has only 2.9:1 contrast with white, so it is used for
  * stripes and markers only. Text, buttons and focus rings use the darker
@@ -16,45 +18,45 @@
   color-scheme: light;
 
   /* Palette */
-  --navy: #014178;
-  --navy-deep: #01325d;
+  --navy: #0c4a4a; /* deep teal; the name is kept for existing styles */
+  --navy-deep: #083838;
   --green: #2daf35;
   --green-strong: #1c7f27;
   --green-deep: #146c25;
-  --teal: #1c7f27;
+  --teal: #0e6b63;
   --mint: #eaf6eb;
   --amber: #d69b35;
   --error: #b74747;
 
   /* Surfaces */
-  --color-bg: #f3f6f7;
+  --color-bg: #e8f1f0;
   --color-surface: #ffffff;
-  --color-surface-muted: #eef3f8;
-  --color-border: #d3deea;
-  --color-border-strong: #6c8299;
+  --color-surface-muted: #eef5f4;
+  --color-border: #cbdedb;
+  --color-border-strong: #5d7d7a;
 
   /* Text */
-  --color-heading: #013a6b;
-  --color-text: #1d3550;
-  --color-text-muted: #4f6478;
+  --color-heading: #0b4545;
+  --color-text: #1b3a3a;
+  --color-text-muted: #486463;
 
   /* Brand */
-  --color-accent: #1c7f27;
-  --color-accent-strong: #146c25;
-  --color-accent-soft: #eaf6eb;
-  --color-accent-border: #1c7f27;
-  --color-focus: #1c7f27;
+  --color-accent: #0e6b63;
+  --color-accent-strong: #0a5650;
+  --color-accent-soft: #e2f1ee;
+  --color-accent-border: #0e6b63;
+  --color-focus: #0e6b63;
 
   /* Sidebar */
-  --sidebar-bg: #014178;
+  --sidebar-bg: #0c4a4a;
   --sidebar-text: #ffffff;
-  --sidebar-muted: #bcd2e6;
-  --sidebar-border: #1d5a91;
+  --sidebar-muted: #b9dcd8;
+  --sidebar-border: #1d6462;
   --sidebar-current-bg: #ffffff;
-  --sidebar-hover-bg: #0b5594;
-  --sidebar-link: #8be391;
-  --sidebar-current-text: #014178;
-  --sidebar-focus: #8be391;
+  --sidebar-hover-bg: #12605e;
+  --sidebar-link: #8fe6d8;
+  --sidebar-current-text: #0c4a4a;
+  --sidebar-focus: #8fe6d8;
 
   /* Prior (before) and current (after) values */
   --before-bg: #fbf1f1;
