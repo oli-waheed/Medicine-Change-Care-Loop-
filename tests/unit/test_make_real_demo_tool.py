@@ -29,6 +29,30 @@ def test_only_the_newest_pair_is_used():
     assert [o["medicineIdentifier"] for o in tool.newest_pair(outcomes)] == ["NEW-1", "NEW-2"]
 
 
+def test_shortage_changes_are_not_a_release_pair():
+    shortage_source = {"sourceName": "Fimea shortage data (Shortages.txt)", "checksum": "s"}
+    shortage = {
+        "medicineIdentifier": "VNR-1",
+        "changeKind": "FIELDS_CHANGED",
+        "sources": {"prior": shortage_source, "current": dict(shortage_source, checksum="t")},
+        "detectedAt": "2026-12-31T00:00:00+00:00",
+    }
+    outcomes = [_outcome("NEW-1", order=3), shortage]
+    assert [o["medicineIdentifier"] for o in tool.newest_pair(outcomes)] == ["NEW-1"]
+
+
+def test_release_details_come_from_source_history_when_missing():
+    history = [
+        {"checksum": "ABC", "releaseDate": "2026-11-30", "firstRetrievedAt": "2026-11-30T01:00"}
+    ]
+    info = tool.release_info({"checksum": "abc"}, history)
+    assert info == {
+        "checksum": "abc",
+        "releaseDate": "2026-11-30",
+        "retrievedAt": "2026-11-30T01:00",
+    }
+
+
 def test_outcomes_written_by_older_versions_are_skipped():
     old = {"medicineIdentifier": "OLD", "changeKind": "FIELDS_CHANGED", "detectedAt": "2026-12-01"}
     outcomes = [old, _outcome("NEW-1", order=3)]

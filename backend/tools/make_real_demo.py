@@ -49,12 +49,15 @@ DATASET = (
 
 
 def _pair(outcome: dict) -> tuple[str, str] | None:
-    """(prior, current) release checksums, or None when the outcome does not record them.
+    """(prior, current) Basic Register checksums, or None for other change records.
 
-    Outcomes are stored as written at the time; ones from older app versions may
-    lack the source details and are skipped.
+    Shortage-list changes are stored in the same table and are skipped, and so are
+    records from older app versions that lack the source details.
     """
     sources = outcome.get("sources") or {}
+    names = " ".join(str((s or {}).get("sourceName", "")) for s in sources.values()).lower()
+    if "shortage" in names:  # shortage-list changes share the table (feature 007)
+        return None
     prior = (sources.get("prior") or {}).get("checksum")
     current = (sources.get("current") or {}).get("checksum")
     return (prior, current) if prior and current else None
@@ -71,6 +74,25 @@ def newest_pair(outcomes: list[dict]) -> list[dict]:
 
 def _changes_vnr(outcome: dict) -> bool:
     return any("VNR" in field for field in outcome.get("changedFields") or [])
+
+
+def release_info(source: dict, history: list[dict]) -> dict:
+    """Checksum, release date and download time of one release of a change record.
+
+    Only the checksum is taken from the change record, because records written by
+    older app versions lack the other details; the rest comes from Source History.
+    """
+    checksum = source["checksum"].lower()
+    stored = next((r for r in history if (r.get("checksum") or "").lower() == checksum), {})
+    date = source.get("releaseDate")
+    date = date.get("value") if isinstance(date, dict) else date
+    return {
+        "checksum": checksum,
+        "releaseDate": stored.get("releaseDate") or date or checksum[:12],
+        "retrievedAt": source.get("retrievedAt")
+        or stored.get("firstRetrievedAt")
+        or "2026-01-01T00:00:00+00:00",
+    }
 
 
 def choose_packages(pair: list[dict], changed_count: int = 3) -> tuple[list[dict], dict | None]:
@@ -263,6 +285,7 @@ def main() -> None:
         if not args.offline:
             check_fimea(args.port)
         outcomes = get_json(args.port, "/api/change-processing-outcomes")
+        history = get_json(args.port, "/api/source-history").get("basicRegister", [])
     finally:
         stop_backend(backend)
     built = (demo / "demo.sqlite3").exists()
@@ -276,8 +299,9 @@ def main() -> None:
     if not pair:
         sys.exit("No stored change records with source details; load a newer release first.")
     reference = next((o for o in pair if o["changeKind"] == "FIELDS_CHANGED"), pair[0])
-    prior, current = reference["sources"]["prior"], reference["sources"]["current"]
-    print(f"    Newest pair: {prior['releaseDate']['value']} -> {current['releaseDate']['value']}")
+    prior = release_info(reference["sources"]["prior"], history)
+    current = release_info(reference["sources"]["current"], history)
+    print(f"    Newest pair: {prior['releaseDate']} -> {current['releaseDate']}")
     built_from = f"{prior['checksum']} -> {current['checksum']}"
     marker = demo / "built-from.txt"
     if built and not args.rebuild and marker.exists() and marker.read_text() == built_from:
@@ -299,15 +323,15 @@ def main() -> None:
     print("3/3 Building the demo database (two uploads, up to a minute each) ...")
     files = {sha256(path): path for path in (args.real / "source-releases").rglob("*.xml")}
     for release in (prior, current):
-        if release["checksum"].lower() not in files:
-            sys.exit(f"Stored file of release {release['releaseDate']['value']} not found.")
+        if release["checksum"] not in files:
+            sys.exit(f"Stored file of release {release['releaseDate']} not found.")
     reference_path = demo / "release-reference.json"
     reference_path.write_text('{"value": "REAL-DEMO", "evidenceClass": "VERIFIED"}')
     backend = start_backend(args.port, demo, "demo.sqlite3", records_path)
     try:
         for release in (prior, current):
-            print(f"    Loading {release['releaseDate']['value']} ...")
-            path = files[release["checksum"].lower()]
+            print(f"    Loading {release['releaseDate']} ...")
+            path = files[release["checksum"]]
             upload(curl, args.port, path, release, reference_path, demo / "upload-answer.json")
         cases = get_json(args.port, "/api/open-review-cases")
     finally:
