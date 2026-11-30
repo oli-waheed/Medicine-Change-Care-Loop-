@@ -838,3 +838,53 @@ describe("sourceValue", () => {
     ).toBe("1 — X (list L)");
   });
 });
+
+describe("OpenReviewCasesPage workload and review shortcut", () => {
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+
+  function serve(cases: OpenReviewCase[]) {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({ ok: true, json: async () => cases }),
+    );
+  }
+
+  const withStatus = (
+    id: string,
+    status: OpenReviewCase["status"],
+  ): OpenReviewCase => ({
+    ...caseFixture,
+    caseId: `CASE-${id}`,
+    status,
+    medicineIdentifier: `SIM-PKG-${id}`,
+  });
+
+  it("counts the shown cases by review status", async () => {
+    serve([
+      withStatus("1", "NEW"),
+      withStatus("2", "NEW"),
+      withStatus("3", "IN_PROGRESS"),
+    ]);
+    render(<OpenReviewCasesPage />);
+    const summary = await screen.findByRole("list", {
+      name: "Cases by review status",
+    });
+    const items = within(summary)
+      .getAllByRole("listitem")
+      .map((item) => item.textContent);
+    expect(items).toEqual(["2new", "1in progress"]);
+  });
+
+  it("links from the case heading to its review step", async () => {
+    serve([caseFixture]);
+    render(<OpenReviewCasesPage />);
+    const link = await screen.findByRole("link", { name: "Go to review ↓" });
+    expect(link.getAttribute("href")).toBe("#case-review");
+    const review = document.getElementById("case-review");
+    expect(review).not.toBeNull();
+    expect(within(review as HTMLElement).getByText("Review")).toBeTruthy();
+  });
+});

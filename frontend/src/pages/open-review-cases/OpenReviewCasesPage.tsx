@@ -68,6 +68,12 @@ export default function OpenReviewCasesPage() {
   }
 
   const selectedCase = cases.find((item) => item.caseId === selectedId);
+  // Workload at a glance: counts of the cases shown, by review status.
+  const counts = {
+    new: cases.filter((item) => item.status === "NEW").length,
+    inProgress: cases.filter((item) => item.status === "IN_PROGRESS").length,
+    reviewed: cases.filter((item) => isReviewed(item.status)).length,
+  };
   // Feature 012: cases created since this browser's previous visit.
   const previousVisit = usePreviousVisit();
   const newCount = cases.filter((item) =>
@@ -113,6 +119,21 @@ export default function OpenReviewCasesPage() {
       </p>
       {!loading && !error && (
         <NewSinceVisit count={newCount} noun={["case is", "cases are"]} />
+      )}
+      {!loading && !error && cases.length > 0 && (
+        <ul className="case-summary" aria-label="Cases by review status">
+          <li>
+            <strong>{counts.new}</strong>new
+          </li>
+          <li>
+            <strong>{counts.inProgress}</strong>in progress
+          </li>
+          {includeReviewed && (
+            <li>
+              <strong>{counts.reviewed}</strong>reviewed
+            </li>
+          )}
+        </ul>
       )}
       {!loading && !error && cases.length === 0 && (
         <div className="empty-state">

@@ -152,6 +152,8 @@ const ALLOWED_LINKS: [string, string][] = [
   // Feature 011: read-only CSV downloads of cases and review history.
   ["Cases (CSV)", "/api/exports/review-cases.csv"],
   ["Review history (CSV)", "/api/exports/review-history.csv"],
+  // In-page jump from a case's heading to its review step.
+  ["Go to review ↓", "#case-review"],
 ];
 
 // Feature 019 (constitution 1.2.0): the simulated hospital pharmacy records

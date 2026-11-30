@@ -151,7 +151,7 @@
   margin: 0 0 0.25rem;
   padding: 0 0.25rem;
   color: var(--color-text-muted);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -227,7 +227,7 @@
   justify-self: start;
   margin-top: 0.2rem;
   color: var(--status-text);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -245,7 +245,7 @@
   border-left: 3px solid var(--warning-accent);
   border-radius: 6px;
   background: var(--warning-bg);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
 }
 
 /* ---------- Case detail ---------- */
@@ -292,7 +292,7 @@
   padding: 0.2rem 0.6rem;
   border: 1px solid;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -346,7 +346,7 @@
 
 .case-evidence dt {
   color: var(--color-text-muted);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 650;
 }
 
@@ -439,7 +439,7 @@
   padding: 0.05rem 0.5rem;
   border: 1px solid;
   border-radius: 6px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -507,7 +507,7 @@
   align-items: baseline;
   gap: 0.1rem 0.5rem;
   margin: 0 0 0.35rem;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 750;
 }
 
@@ -518,7 +518,7 @@
 
 .before-after-release {
   color: var(--color-text-muted);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
@@ -566,7 +566,7 @@
 .last-known-heading {
   margin: 0 0 0.5rem;
   color: var(--color-text-muted);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -596,7 +596,7 @@
   color: var(--color-text-muted);
   font-family:
     ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 450;
   overflow-wrap: break-word;
 }
@@ -673,7 +673,7 @@
   padding: 0.08rem 0.5rem;
   border: 1px solid;
   border-radius: 6px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 750;
   letter-spacing: 0.04em;
   line-height: 1.5;
@@ -929,7 +929,7 @@
   border: 1px dashed var(--status-border);
   border-radius: 999px;
   color: var(--status-text);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 
@@ -1142,7 +1142,7 @@
   border-radius: 6px;
   background: var(--color-surface-muted);
   color: var(--color-text);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
@@ -1184,4 +1184,39 @@
 .case-exports a:hover {
   background: var(--color-surface-muted);
   color: var(--navy);
+}
+
+/* Status counts under the page heading */
+.case-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.case-summary li {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--color-border, #d0d7de);
+  border-radius: 999px;
+  background: var(--color-surface, #fff);
+  font-size: 0.875rem;
+}
+
+.case-summary strong {
+  margin-right: 0.3rem;
+  font-size: 1rem;
+}
+
+/* Jump from the case heading to the review step */
+.go-to-review {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.case-review {
+  scroll-margin-top: 1rem;
 }
