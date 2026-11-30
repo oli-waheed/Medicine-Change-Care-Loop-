@@ -245,7 +245,26 @@ The full setup and acceptance guide, with the expected output of every command, 
 
 ### Quick start in the browser (GitHub Codespaces)
 
-Press **Open in GitHub Codespaces** at the top of this README (signed in to GitHub). GitHub builds a cloud machine with Python and Node, installs everything and starts the app with the synthetic test releases, so **Open Review Cases** shows two demo cases; the app opens in a new browser tab (or from the **Ports** tab, "App"). The first start takes a few minutes; later starts reuse the codespace. To restart the app, run `bash .devcontainer/start-app.sh` in the codespace terminal. The codespace uses its own database and has no real Fimea data until you press **Check for new Fimea release** there; for the real-data demo use your own computer (below). Codespaces count against your GitHub account's free monthly hours; stop or delete the codespace at https://github.com/codespaces when you are done.
+Press **Open in GitHub Codespaces** at the top of this README (signed in to GitHub). GitHub builds a cloud machine with Python and Node, installs everything and starts the app with the synthetic test releases, so **Open Review Cases** shows two demo cases; the app opens in a new browser tab (or from the **Ports** tab, "App"). The first start takes a few minutes; later starts reuse the codespace.
+
+To switch data, run one of these in the codespace terminal; the choice is kept for the next start:
+
+```bash
+bash .devcontainer/start-app.sh real                  # real Fimea data: downloads today's release and shortages
+bash .devcontainer/start-app.sh import real-data.zip  # your real data from your computer, then real mode
+bash .devcontainer/start-app.sh demo                  # review cases from the newest real change (needs two releases)
+bash .devcontainer/start-app.sh test                  # back to the synthetic test releases
+```
+
+`real` on its own gives the current release, the catalogue and shortages, but no release comparison until a second release has been downloaded on a later day. To bring the releases you already have, zip the folder on your computer (PowerShell, in the project folder):
+
+```powershell
+Compress-Archive backend\data\real $HOME\Desktop\real-data.zip
+```
+
+then drag `real-data.zip` from the desktop into the codespace's file list (the project folder) and run the `import` line. File paths stored on Windows are converted. The data is public Fimea open data and fictional records; it stays in your codespace and is not committed (`backend/data` is ignored).
+
+Codespaces count against your GitHub account's free monthly hours; stop or delete the codespace at https://github.com/codespaces when you are done.
 
 ### Quick start (Windows)
 
