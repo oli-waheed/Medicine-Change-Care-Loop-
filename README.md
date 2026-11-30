@@ -245,24 +245,24 @@ The full setup and acceptance guide, with the expected output of every command, 
 
 ### Quick start in the browser (GitHub Codespaces)
 
-Press **Open in GitHub Codespaces** at the top of this README (signed in to GitHub). GitHub builds a cloud machine with Python and Node, installs everything and starts the app with the synthetic test releases, so **Open Review Cases** shows two demo cases; the app opens in a new browser tab (or from the **Ports** tab, "App"). The first start takes a few minutes; later starts reuse the codespace.
+Press **Open in GitHub Codespaces** at the top of this README (signed in to GitHub). GitHub builds a cloud machine with Python and Node, installs everything and starts the app; it opens in a new browser tab (or from the **Ports** tab, "App"). The first start takes a few minutes; later starts reuse the codespace.
 
-To switch data, run one of these in the codespace terminal; the choice is kept for the next start:
+With nothing to type, the codespace uses real data:
+
+- If the repository has a GitHub release with the tag `real-data` and the file `real-data.zip`, it downloads and imports it and starts the **demo**: review cases from the newest real change (see "Demo with review cases from real data"). This is checked at every start until it has been imported once.
+- Otherwise it starts with **today's Fimea release and shortages**, downloaded in the codespace: the catalogue, shortages and Hospital Pharmacy, but no release comparison yet.
+
+To publish `real-data.zip` (once, from the computer that holds the real data): in PowerShell in the project folder run `Compress-Archive backend\data\real $HOME\Desktop\real-data.zip`, then on GitHub open **Releases → Draft a new release**, type the tag `real-data`, drag the zip into the release and press **Publish release**. The zip is public. It holds Fimea open data (Finnish Medicines Agency Fimea, CC BY 4.0) and what the app stored about it, so check that it holds no real people's names, initials or other personal data before publishing.
+
+Other modes, in the codespace terminal (the choice is kept for the next start):
 
 ```bash
-bash .devcontainer/start-app.sh real                  # real Fimea data: downloads today's release and shortages
-bash .devcontainer/start-app.sh import real-data.zip  # your real data from your computer, then real mode
-bash .devcontainer/start-app.sh demo                  # review cases from the newest real change (needs two releases)
-bash .devcontainer/start-app.sh test                  # back to the synthetic test releases
+bash .devcontainer/start-app.sh test                  # the synthetic test releases (two demo cases)
+bash .devcontainer/start-app.sh real                  # real data; downloads today's release and shortages
+bash .devcontainer/start-app.sh demo                  # review cases from the newest real change
+bash .devcontainer/start-app.sh import real-data.zip  # a zip dragged into the codespace, then real mode
+bash .devcontainer/start-app.sh auto                  # back to the default above
 ```
-
-`real` on its own gives the current release, the catalogue and shortages, but no release comparison until a second release has been downloaded on a later day. To bring the releases you already have, zip the folder on your computer (PowerShell, in the project folder):
-
-```powershell
-Compress-Archive backend\data\real $HOME\Desktop\real-data.zip
-```
-
-then drag `real-data.zip` from the desktop into the codespace's file list (the project folder) and run the `import` line. File paths stored on Windows are converted. The data is public Fimea open data and fictional records; it stays in your codespace and is not committed (`backend/data` is ignored).
 
 Codespaces count against your GitHub account's free monthly hours; stop or delete the codespace at https://github.com/codespaces when you are done.
 

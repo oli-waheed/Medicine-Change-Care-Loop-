@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # Starts the backend and the frontend in a GitHub Codespace (or any Linux machine).
 #
-#   bash .devcontainer/start-app.sh          start again with the last mode (first time: test)
+#   bash .devcontainer/start-app.sh          start with the last mode (first time: auto)
+#   bash .devcontainer/start-app.sh auto     real data with review cases, with nothing to type:
+#                                            downloads real-data.zip from the repository's
+#                                            GitHub release "real-data" (once) and starts the
+#                                            demo; without that release, starts real mode
 #   bash .devcontainer/start-app.sh test     synthetic test releases with two demo review cases
 #   bash .devcontainer/start-app.sh real     real Fimea data in backend/data/real; downloads
 #                                            today's release and shortages when they are due
@@ -19,17 +23,12 @@ cd "$(dirname "$0")/.."
 mkdir -p backend/data
 mode_file=backend/data/codespace-mode
 
-mode="${1:-$(cat "$mode_file" 2>/dev/null || echo test)}"
-if [ "$mode" = "import" ]; then
-  zip="${2:-}"
-  if [ -z "$zip" ] || [ ! -f "$zip" ]; then
-    echo "Usage: bash .devcontainer/start-app.sh import <zip of backend\\data\\real>"; exit 1
-  fi
+import_zip() {  # unpack a zip of backend\data\real (also when made on Windows)
+  local zip="$1"
   if [ -e backend/data/real ]; then
     mv backend/data/real "backend/data/real-before-import-$(date +%Y%m%d-%H%M%S)"
   fi
-  # Windows' Compress-Archive may store paths with backslashes; unpack with forward slashes.
-  python - "$zip" <<'PY' || exit 1
+  python - "$zip" <<'PY' || return 1
 import pathlib, sys, zipfile
 target = pathlib.Path("backend/data")
 with zipfile.ZipFile(sys.argv[1]) as archive:
@@ -72,7 +71,32 @@ connection.commit()
 connection.close()
 print(f"Imported into backend/data/real ({fixed} Windows file paths converted).")
 PY
+  touch backend/data/real/.imported
+}
+
+mode="${1:-$(cat "$mode_file" 2>/dev/null || echo auto)}"
+if [ "$mode" = "import" ]; then
+  zip="${2:-}"
+  if [ -z "$zip" ] || [ ! -f "$zip" ]; then
+    echo "Usage: bash .devcontainer/start-app.sh import <zip of backend\\data\\real>"; exit 1
+  fi
+  import_zip "$zip" || exit 1
   mode=real
+fi
+
+saved_mode="$mode"
+if [ "$mode" = "auto" ]; then
+  if [ ! -f backend/data/real/.imported ]; then
+    repo=$(git remote get-url origin 2>/dev/null | sed -E 's#^.*github\.com[:/]##; s#\.git$##')
+    url="${REAL_DATA_URL:-https://github.com/$repo/releases/download/real-data/real-data.zip}"
+    echo "Looking for real data: $url"
+    if curl -fsL -o /tmp/real-data.zip "$url"; then
+      import_zip /tmp/real-data.zip && rm -f /tmp/real-data.zip
+    else
+      echo "No real-data release found; using today's Fimea release instead."
+    fi
+  fi
+  if [ -f backend/data/real/.imported ]; then mode=demo; else mode=real; fi
 fi
 
 case "$mode" in
@@ -87,9 +111,9 @@ case "$mode" in
     export DAILY_UPDATE_TIME="00:00"  # due at any start; runs at most once a day
     mkdir -p backend/data/real ;;
   demo) ;;
-  *) echo "Unknown mode: $mode (use test, real, demo or import)"; exit 1 ;;
+  *) echo "Unknown mode: $mode (use auto, test, real, demo or import)"; exit 1 ;;
 esac
-echo "$mode" > "$mode_file"
+echo "$saved_mode" > "$mode_file"
 
 pkill -f "uvicorn backend.src.main:app" 2>/dev/null
 pkill -f "make_real_demo.py" 2>/dev/null
@@ -100,7 +124,7 @@ if [ "$mode" = "demo" ]; then
   if [ ! -f backend/data/real/real.sqlite3 ]; then
     echo "No real data yet: run 'start-app.sh import <zip>' or 'start-app.sh real' first."; exit 1
   fi
-  setsid nohup python backend/tools/make_real_demo.py > /tmp/backend.log 2>&1 < /dev/null &
+  setsid nohup python backend/tools/make_real_demo.py --offline > /tmp/backend.log 2>&1 < /dev/null &
   wait_seconds=600  # the first build checks Fimea and loads two releases
 else
   setsid nohup python -m uvicorn backend.src.main:app --port 8000 \
