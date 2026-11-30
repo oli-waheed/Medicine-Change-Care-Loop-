@@ -31,9 +31,9 @@ clinical decisions.
 | 014 Completeness, structure and shortage coverage | Field-completeness and source-structure checks; "not listed is not available" on Medicine Shortages | Approved 2026-11-30 (T006) |
 | 015 Medicine change impact explorer | Linked records of a package or product, each verified, possible or missing | Approved 2026-11-30 (T007) |
 | 016 Supply signals | Shortage and register facts side by side; no forecast | Approved 2026-11-30 (T006) |
-| 017 Medicine intelligence API | Versioned read-only `/api/v1` for other software | Waiting for approval (T005) |
-| 018 Portfolio release | Architecture, guided demo, limitations and safety statement, demo-data tool | Waiting for approval (T006) |
-| 019 Hospital pharmacy daily digest | Daily digest of shortage reports for the medicines a simulated hospital pharmacy follows; review and communication steps; local outbox e-mail | Waiting for approval (T008) |
+| 017 Medicine intelligence API | Versioned read-only `/api/v1` for other software | Approved 2026-11-30 (T005) |
+| 018 Portfolio release | Architecture, guided demo, limitations and safety statement, demo-data tool | Approved 2026-11-30 (T006) |
+| 019 Hospital pharmacy daily digest | Daily digest of shortage reports for the medicines a simulated hospital pharmacy follows; review and communication steps; local outbox e-mail | Approved 2026-11-30 (T008) |
 
 Decisions already taken: the backend's daily update is the only scheduler
 (T016); a VNR change counts as a change (T018); CI runs on every push.

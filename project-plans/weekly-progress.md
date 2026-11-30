@@ -95,4 +95,5 @@ Status on 2026-11-21.
 - **Second real-data validation** (30 Nov): Fimea's 2026-11-30 release was downloaded with "Check for new Fimea release" and compared with 2026-11-21; every automatic release check passed (197 changed, 10 removed, 119 new packages), and the first pair gave the same figures again. Report: `docs/validation/2026-11-30-real-release-comparison.md`.
 - **Real-data demo helper** (30 Nov): `backend/tools/make_real_demo.py` builds a separate demo database with review cases from the newest real change, using fictional records with real public package IDs (README, "Demo with review cases from real data").
 - **Start script** (30 Nov): `start.bat` starts the backend (demo, real or test data) and the frontend in two windows and opens the app.
-- Features 001–016 are done and approved.
+- **Features 017–019 merged** (30 Nov): the read-only medicine intelligence API (017), the hospital pharmacy daily digest with constitution 1.2.0 (019) and the portfolio release (018) were committed locally on 21 Nov but not pushed; the team approved them, and they were brought onto `main` after today's changes (pull request).
+- Features 001–019 are done and approved.
