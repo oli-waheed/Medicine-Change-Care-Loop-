@@ -34,6 +34,66 @@ function Outcome({ status }: { status: UpdateStatus }) {
   );
 }
 
+type SourceOutcome = { phase: string; error: string | null } | undefined;
+
+// Feature 006, revised 2026-11-30: say what actually happened to each source,
+// instead of "not completed" for anything that is not a success.
+function sourceResult(outcome: SourceOutcome, succeeded: () => string) {
+  if (outcome?.phase === "SUCCEEDED") return succeeded();
+  if (outcome?.phase === "FAILED")
+    return outcome.error ? `failed (${outcome.error})` : "failed";
+  return "not completed";
+}
+
+function LastRun({
+  daily,
+  run,
+}: {
+  daily: DailyUpdates;
+  run: NonNullable<DailyUpdates["lastRun"]>;
+}) {
+  if (!run.finishedAt) {
+    return daily.running ? (
+      <p role="status">
+        Automatic update in progress since {time(run.startedAt)}: downloading
+        the shortage data and the Basic Register. This page shows the data
+        stored so far.
+      </p>
+    ) : (
+      <p>
+        The automatic update started {time(run.startedAt)} did not finish
+        because the backend stopped during it. The data stored before it is
+        still shown. The next automatic update is tomorrow at {daily.time}; you
+        can update the shortage data now with the button below.
+      </p>
+    );
+  }
+  if (run.outcome?.error) {
+    return (
+      <p>
+        Last automatic update {time(run.finishedAt)} failed: {run.outcome.error}
+      </p>
+    );
+  }
+  const shortages = run.outcome?.shortages;
+  const register = run.outcome?.basicRegister;
+  return (
+    <p>
+      Last automatic update {time(run.finishedAt)}: shortages{" "}
+      {sourceResult(shortages, () =>
+        shortages?.result?.alreadyCaptured ? "unchanged" : "updated",
+      )}
+      ; Basic Register{" "}
+      {sourceResult(register, () =>
+        register?.result?.alreadyCaptured
+          ? "unchanged"
+          : `new release ${register?.result?.releaseDate ?? ""}`.trim(),
+      )}
+      .
+    </p>
+  );
+}
+
 function DailyLine({ daily }: { daily: DailyUpdates | null }) {
   if (!daily) return null;
   if (!daily.enabled) {
@@ -44,8 +104,6 @@ function DailyLine({ daily }: { daily: DailyUpdates | null }) {
     );
   }
   const run = daily.lastRun;
-  const shortages = run?.outcome?.shortages;
-  const register = run?.outcome?.basicRegister;
   return (
     <div className="shortage-daily">
       <p>
@@ -53,24 +111,7 @@ function DailyLine({ daily }: { daily: DailyUpdates | null }) {
         {daily.timeZone ? ` (${daily.timeZone})` : ""} while the backend runs,
         together with the Basic Register.
       </p>
-      {run && (
-        <p>
-          Last automatic update {time(run.finishedAt ?? run.startedAt)}:
-          shortages{" "}
-          {shortages?.phase === "SUCCEEDED"
-            ? shortages.result?.alreadyCaptured
-              ? "unchanged"
-              : "updated"
-            : "not completed"}
-          ; Basic Register{" "}
-          {register?.phase === "SUCCEEDED"
-            ? register.result?.alreadyCaptured
-              ? "unchanged"
-              : `new release ${register.result?.releaseDate ?? ""}`.trim()
-            : "not completed"}
-          .
-        </p>
-      )}
+      {run && <LastRun daily={daily} run={run} />}
     </div>
   );
 }

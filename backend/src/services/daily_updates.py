@@ -43,6 +43,11 @@ class DailyUpdateScheduler:
         self._thread: threading.Thread | None = None
         self._running = threading.Lock()
 
+    @property
+    def running(self) -> bool:
+        """Whether a daily run is in progress right now."""
+        return self._running.locked()
+
     def due(self) -> str | None:
         """Today's local date if the scheduled time has passed and no run is recorded."""
         now = self._now()

@@ -62,8 +62,12 @@ def _time(value):
 def get_daily_updates(request: Request) -> dict:
     config: ApplicationConfig = request.app.state.source_release_config
     run = request.app.state.store.latest_daily_update_run()
+    scheduler = getattr(request.app.state, "daily_update_scheduler", None)
     return {
         "enabled": config.daily_update_time is not None,
+        # A run without finishedAt is in progress only while this is true;
+        # otherwise the backend stopped during it.
+        "running": scheduler is not None and scheduler.running,
         "time": config.daily_update_time,
         "timeZone": utc_offset(local_now()),
         "lastRun": (

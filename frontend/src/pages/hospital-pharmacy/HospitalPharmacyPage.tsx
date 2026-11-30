@@ -725,7 +725,7 @@ function SettingsSection({
             checked={enabled}
             onChange={(event) => setEnabled(event.target.checked)}
           />
-          Send the daily digest e-mail
+          Write the daily digest to the local outbox (simulated e-mail)
         </label>
       </div>
       <div className="review-actions">
@@ -796,9 +796,11 @@ function DeliveriesSection({ deliveries }: { deliveries: Delivery[] }) {
   const id = useId();
   return (
     <section className="history-section" aria-labelledby={`${id}-heading`}>
-      <h2 id={`${id}-heading`}>E-mail deliveries ({deliveries.length})</h2>
+      <h2 id={`${id}-heading`}>
+        Simulated e-mail outbox ({deliveries.length})
+      </h2>
       {deliveries.length === 0 ? (
-        <p className="history-empty">No e-mail written yet.</p>
+        <p className="history-empty">Nothing saved to the outbox yet.</p>
       ) : (
         <div className="digest-table-wrap">
           <table className="digest-table">
@@ -819,7 +821,9 @@ function DeliveriesSection({ deliveries }: { deliveries: Delivery[] }) {
                     <span
                       className={`check-status check-status--${delivery.status === "SENT" ? "passed" : "attention"}`}
                     >
-                      {delivery.status === "SENT" ? "Written" : "Failed"}
+                      {delivery.status === "SENT"
+                        ? "Saved to outbox"
+                        : "Failed"}
                     </span>
                     {delivery.error && (
                       <span className="digest-delivery-error">
@@ -917,7 +921,7 @@ export default function HospitalPharmacyPage() {
       const mail =
         result.deliveries.length === 0
           ? result.created
-            ? "No e-mail written (sending is off or there are no recipients)."
+            ? "Nothing saved to the outbox (writing is off or there are no recipients)."
             : "Its e-mails were already written."
           : `E-mails written to the outbox: ${written} of ${result.deliveries.length}.`;
       setGenerated(
@@ -937,7 +941,7 @@ export default function HospitalPharmacyPage() {
   return (
     <div className="history-page hospital-page">
       <header className="page-header">
-        <p className="eyebrow">Medicine Change Care Loop</p>
+        <p className="eyebrow brand-eyebrow">Medicine Change Care Loop</p>
         <h1>Hospital Pharmacy</h1>
         <p className="page-description">
           A daily digest of Fimea’s shortage reports for the medicines a

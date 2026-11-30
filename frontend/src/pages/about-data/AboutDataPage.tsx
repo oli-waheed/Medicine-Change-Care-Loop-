@@ -7,7 +7,7 @@ export default function AboutDataPage() {
   return (
     <div className="about-page">
       <header className="page-header">
-        <p className="eyebrow">Medicine Change Care Loop</p>
+        <p className="eyebrow brand-eyebrow">Medicine Change Care Loop</p>
         <h1>About the Data</h1>
         <p className="page-description">
           Where the information in this prototype comes from, how it may be

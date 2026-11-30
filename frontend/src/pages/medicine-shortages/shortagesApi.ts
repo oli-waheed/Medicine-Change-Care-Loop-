@@ -70,6 +70,8 @@ export type UpdateStatus = {
 
 export type DailyUpdates = {
   enabled: boolean;
+  /** Whether a daily run is in progress right now (absent from older backends). */
+  running?: boolean;
   time: string | null;
   timeZone: string | null;
   lastRun: {

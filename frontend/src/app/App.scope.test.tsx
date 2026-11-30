@@ -174,7 +174,7 @@ const HOSPITAL_INPUTS = [
   ["text", "Code"],
   ["text", "Label"],
   ["text", "Pharmacy name"],
-  ["checkbox", "Send the daily digest e-mail"],
+  ["checkbox", "Write the daily digest to the local outbox (simulated e-mail)"],
 ];
 const HOSPITAL_TEXTAREAS = ["Note", "Recipients"];
 const HOSPITAL_SELECTS = ["Interest type"];
