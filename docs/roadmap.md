@@ -35,9 +35,11 @@ clinical decisions.
 Decisions already taken: the backend's daily update is the only scheduler
 (T016); a VNR change counts as a change (T018); CI runs on every push.
 
-Real-data validation (`docs/validation/2026-11-21-real-release-comparison.md`):
-one real pair (2026-10-06 → 2026-11-21) passes every automatic check. 2,050
-packages changed; 957 of them carry a clean-up label (feature 008).
+Real-data validation (`docs/validation/2026-11-21-real-release-comparison.md`,
+`docs/validation/2026-11-30-real-release-comparison.md`): two real pairs pass
+every automatic check. 2026-10-06 → 2026-11-21: 2,050 packages changed, 957 of
+them with a clean-up label (feature 008). 2026-11-21 → 2026-11-30: 197 changed,
+10 of them with a clean-up label; 10 removed, 119 new.
 
 ## 2. Next, inside the course scope (no constitution change)
 
