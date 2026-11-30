@@ -42,7 +42,7 @@ the backend from downloading real Fimea data into the demo.
 
 | # | Page | Do | Point out |
 |---|---|---|---|
-| 1 | **Open Review Cases** | Open **Fictional Product Amber**. | One case per changed package and matched simulated record. Before and after values, with the field's state ("Field removed" is not the same as "empty"). Both releases' date, file and checksum under the evidence. |
+| 1 | **Open Review Cases** | Open **Fictional Product Amber**. | One case per changed package and matched simulated record. Before and after values, with the field's state ("Field removed" is not the same as "empty"). Both releases' source, date and classification under the evidence; open **Technical details** for the file, checksum and record locator. |
 | 2 | | Type initials, press **Mark in progress**, then write a note and press **Reviewed – follow-up needed**. | Only a person's step changes the status; each step is kept with initials and note. The case leaves the queue; **Show reviewed cases** brings it back. |
 | 3 | | Open **Fictional Product Cedar**. | A package no longer in the register: its last known values are shown. |
 | 4 | | Click **Cases (CSV)**. | Every case and step can be taken to a report (semicolon-separated for Finnish Excel). |
