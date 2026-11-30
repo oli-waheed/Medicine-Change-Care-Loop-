@@ -65,7 +65,7 @@ for ($i = 0; $i -lt 300 -and -not $ready; $i++) {
     Start-Sleep -Seconds 2
     try {
         Invoke-WebRequest "http://127.0.0.1:8000/health" -UseBasicParsing -TimeoutSec 3 | Out-Null
-        Invoke-WebRequest "http://localhost:5173" -UseBasicParsing -TimeoutSec 3 | Out-Null
+        Invoke-WebRequest "http://127.0.0.1:5173" -UseBasicParsing -TimeoutSec 3 | Out-Null
         $ready = $true
     } catch { }
 }
