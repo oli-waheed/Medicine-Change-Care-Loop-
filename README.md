@@ -199,6 +199,19 @@ The following boundaries apply:
 The full setup and acceptance guide, with the expected output of every command, is in
 [specs/001-ingestion-case-pipeline/quickstart.md](specs/001-ingestion-case-pipeline/quickstart.md).
 
+### Quick start (Windows)
+
+After installing the backend dependencies once (see Backend below), double-click `start.bat` in the project folder, or run it from PowerShell:
+
+```powershell
+.\start.bat          # asks which data to use
+.\start.bat demo     # review cases from the newest real change (see "Demo with review cases from real data")
+.\start.bat real     # the real-data database
+.\start.bat test     # the synthetic test database
+```
+
+It opens the backend and the frontend in two windows (running `npm install` the first time) and opens http://localhost:5173 when both answer. Close the two windows to stop the app. The sections below describe the same steps by hand.
+
 ### Backend
 
 From the project root, activate the existing virtual environment if necessary:
