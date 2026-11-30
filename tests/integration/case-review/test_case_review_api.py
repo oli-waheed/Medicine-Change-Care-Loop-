@@ -187,7 +187,7 @@ def test_later_releases_never_change_a_reviewed_status(client, isolated_app):
 def test_only_the_review_endpoint_changes_case_status():
     # FR-005: no ingestion, comparison, shortage or schedule code records a status event.
     callers = sorted(
-        str(path.relative_to(ROOT))
+        path.relative_to(ROOT).as_posix()
         for path in (ROOT / "backend" / "src").rglob("*.py")
         if "record_status_event(" in path.read_text(encoding="utf-8")
     )

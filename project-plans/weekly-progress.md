@@ -85,3 +85,8 @@ Status on 2026-11-21.
 3. Try features 009–016 with the real-data demo and approve them.
 4. Choose direction A or B in `docs/roadmap.md` §2 as a team, and plan 5–8 pharmacist interviews.
 5. Keep this log updated every week.
+
+## Week 49 (2026-11-30 – 2026-12-06)
+
+- **Final sprint fixes** (30 Nov): features 009–016 approved by the team; two tests now compare paths in POSIX form so they also pass on Windows; the frontend lockfile was updated with `npm audit fix` (`undici`, used only through `jsdom` in tests); the leftover `feature-004-t001-t006.patch` was removed.
+- Features 001–016 are done and approved.

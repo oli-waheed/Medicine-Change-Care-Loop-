@@ -23,14 +23,14 @@ clinical decisions.
 | 006 Medicine shortages | Daily download of Fimea's shortage file, Shortages page, update button | Approved |
 | 007 Care loop review and shortage cases | Recorded human review (three outcomes, initials, notes, reopen) and review cases from shortage changes | Approved |
 | 008 Labels for likely source clean-ups | Labels for spacing/case-only and active-substance-only changes, optional set-aside switch | Approved |
-| 009 Faster, lighter catalogue | Reading a real release in about 12 s and 400 MB instead of 33 s and 2.3 GB | Waiting for approval (T006) |
-| 010 Source History and release quality checks | Page of stored source files; automatic check of each new release pair | Waiting for approval (T009) |
-| 011 CSV exports | Cases and review history as CSV for reports and records | Waiting for approval (T006) |
-| 012 New since your last visit | Marks new cases, shortages and source files per browser | Waiting for approval (T006) |
-| 013 Package timeline | Each package's changes across compared releases, with values | Waiting for approval (T007) |
-| 014 Completeness, structure and shortage coverage | Field-completeness and source-structure checks; "not listed is not available" on Medicine Shortages | Waiting for approval (T006) |
-| 015 Medicine change impact explorer | Linked records of a package or product, each verified, possible or missing | Waiting for approval (T007) |
-| 016 Supply signals | Shortage and register facts side by side; no forecast | Waiting for approval (T006) |
+| 009 Faster, lighter catalogue | Reading a real release in about 12 s and 400 MB instead of 33 s and 2.3 GB | Approved 2026-11-30 (T006) |
+| 010 Source History and release quality checks | Page of stored source files; automatic check of each new release pair | Approved 2026-11-30 (T009) |
+| 011 CSV exports | Cases and review history as CSV for reports and records | Approved 2026-11-30 (T006) |
+| 012 New since your last visit | Marks new cases, shortages and source files per browser | Approved 2026-11-30 (T006) |
+| 013 Package timeline | Each package's changes across compared releases, with values | Approved 2026-11-30 (T007) |
+| 014 Completeness, structure and shortage coverage | Field-completeness and source-structure checks; "not listed is not available" on Medicine Shortages | Approved 2026-11-30 (T006) |
+| 015 Medicine change impact explorer | Linked records of a package or product, each verified, possible or missing | Approved 2026-11-30 (T007) |
+| 016 Supply signals | Shortage and register facts side by side; no forecast | Approved 2026-11-30 (T006) |
 
 Decisions already taken: the backend's daily update is the only scheduler
 (T016); a VNR change counts as a change (T018); CI runs on every push.
