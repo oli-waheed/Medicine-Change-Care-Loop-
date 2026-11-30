@@ -423,7 +423,7 @@ From the frontend directory:
 npx vitest run
 ```
 
-Expected: `Tests  134 passed (134)`. (`npm run test` without arguments stays in watch mode; in PowerShell, `npm run test -- --run` may not pass `--run` through, so `npx vitest run` is the reliable form.)
+Expected: `Tests  141 passed (141)`. (`npm run test` without arguments stays in watch mode; in PowerShell, `npm run test -- --run` may not pass `--run` through, so `npx vitest run` is the reliable form.)
 
 Lint and format checks:
 
@@ -518,7 +518,7 @@ The implementation includes source-release ingestion, source-data normalization,
 
 Verification:
 
-- 383 backend tests and 134 frontend tests pass. They include guards that keep all test and demo data simulated and that keep the view and workflow free of clinical decisions.
+- 391 backend tests and 141 frontend tests pass. They include guards that keep all test and demo data simulated and that keep the view and workflow free of clinical decisions.
 - The end-to-end acceptance run passed all 10 steps; the results are recorded in [quickstart.md](specs/001-ingestion-case-pipeline/quickstart.md#acceptance-results-t034).
 
 One real Basic Register release (2026-10-06) and one real shortage file (2026-11-20) have been loaded and checked ([004 research.md](specs/004-interactive-medicine-catalogue/research.md), [006 spec.md](specs/006-medicine-shortages/spec.md)). Two real releases (2026-10-06 and 2026-11-21) were compared on 2026-11-21: the order was strictly increasing and no `Pakkaustunnus` repeated within a release ([validation report](docs/validation/2026-11-21-real-release-comparison.md)). A second pair (2026-11-21 and 2026-11-30) was compared on 2026-11-30: every automatic release check passed, with 197 changed, 10 removed and 119 new packages, and the first pair gave the same figures again ([second validation report](docs/validation/2026-11-30-real-release-comparison.md)). Before relying on live Fimea data, the remaining validation is to keep repeating this on later releases, which the daily update collects, with `backend/tools/compare_releases.py`, and to check the current Fimea XSD (the XML declares `Perusrekisteri_Fimea_2022.xsd`, which the project does not have; until then each release's structure is compared with the previous one, feature 014) ([research.md](specs/001-ingestion-case-pipeline/research.md)).

@@ -104,4 +104,5 @@ Status on 2026-11-21.
 - **Docs follow the new design** (30 Nov): the five demo screenshots retaken from `backend/tools/demo_data.py`, the README and demo guide updated, the gold and bronze colours recorded in feature 003's FR-009, and a 15 s frontend test time limit for slower Windows machines.
 - **Page header art** (30 Nov): a small original illustration of medicine bottles, a tablet blister strip and capsules in the top right corner of every page (no stock photo, so no licence or brand issues), and a larger product name with its capsule mark.
 - **Medicine names stand out** (30 Nov): every medicine name is blue in a serif font (Source Serif 4, bundled so it looks the same offline and on any computer), on Open Review Cases, the Medicine Catalogue, Medicine Shortages and Hospital Pharmacy. Names are not links and are never underlined, so they cannot be mistaken for one.
+- **Docs** (30 Nov): README test counts updated (391 backend, 141 frontend); the roadmap gets "Authentication (planned)": single sign-on, an audit log and one API key per client.
 - Features 001–019 are done and approved.
