@@ -166,6 +166,7 @@ export default function OpenReviewCasesPage() {
           />
           {selectedCase && (
             <CaseDetail
+              key={selectedCase.caseId}
               reviewCase={selectedCase}
               initials={initials}
               onInitialsChange={setInitials}

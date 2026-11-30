@@ -10,6 +10,18 @@ import OpenReviewCasesPage from "./OpenReviewCasesPage";
 import { sourceValue } from "./sourceValue";
 import type { OpenReviewCase } from "./openReviewCases";
 
+// Feature 003 scenario 4 (revised 2026-11-30): technical provenance sits in
+// native disclosures. Opens every one of them, as a pharmacist would.
+function openTechnicalDetails() {
+  for (const summary of screen.queryAllByText(
+    /^(Technical details|How the order was decided)$/,
+  )) {
+    fireEvent.click(summary);
+    const details = summary.closest("details");
+    if (details && !details.open) details.open = true; // jsdom without toggle
+  }
+}
+
 const caseFixture: OpenReviewCase = {
   caseId: "CASE-SIM-100",
   createdAt: "2099-01-03T00:00:00+00:00",
@@ -114,6 +126,8 @@ describe("OpenReviewCasesPage", () => {
     expect(screen.getByText("SIM-PKG-100")).toBeVisible();
     expect(screen.getAllByText("Fictional Alpha").length).toBeGreaterThan(0);
     expect(screen.getByText("SIM-PERSON-100")).toBeVisible();
+    expect(screen.getByText("prior-release.xml")).not.toBeVisible();
+    openTechnicalDetails();
     expect(screen.getByText("prior-release.xml")).toBeVisible();
     expect(screen.getByText("current-release.xml")).toBeVisible();
     expect(
@@ -280,6 +294,7 @@ describe("OpenReviewCasesPage", () => {
     expect(screen.getByText("Fictional Cedar")).toBeVisible();
     expect(screen.getByText("No occurrences")).toBeVisible();
     expect(screen.getByText(/does not state why/)).toBeVisible();
+    openTechnicalDetails();
     expect(screen.getByText("Not in this release")).toBeVisible();
     expect(screen.queryByText("Before")).toBeNull();
     expect(
@@ -528,29 +543,49 @@ describe("OpenReviewCasesPage review layouts (feature 003)", () => {
     expect(within(evidence).queryByText("After")).toBeNull();
   });
 
-  it("keeps every source-evidence field visible for both layouts", async () => {
+  it("shows the key source evidence and folds the technical details, for both layouts", async () => {
     serve([caseFixture, removedCase]);
     render(<OpenReviewCasesPage />);
     await screen.findByText("Cases (2)");
+    const visible = [
+      "Record",
+      "Simulated person",
+      "Case created",
+      "Source",
+      "Release date",
+    ];
+    const folded = [
+      "Release reference",
+      "Raw file",
+      "Checksum",
+      "Record locator",
+      "Retrieved at",
+    ];
     for (const name of [/Fictional Alpha/, /Fictional Removed/]) {
       fireEvent.click(screen.getByRole("button", { name }));
-      for (const label of [
-        "Record",
-        "Simulated person",
-        "Case created",
-        "Source",
-        "Release reference",
-        "Release date",
-        "Raw file",
-        "Checksum",
-        "Record locator",
-        "Retrieved at",
-      ]) {
+      for (const label of visible) {
         for (const term of screen.getAllByText(label, { exact: true })) {
           expect(term).toBeVisible();
         }
       }
       expect(screen.getByText(/^Source order:/)).toBeVisible();
+      for (const label of folded) {
+        for (const term of screen.getAllByText(label, { exact: true })) {
+          expect(term).not.toBeVisible();
+        }
+      }
+      expect(
+        screen.getByText(
+          "Controlled synthetic source order, not retrieval time.",
+        ),
+      ).not.toBeVisible();
+
+      openTechnicalDetails();
+      for (const label of folded) {
+        for (const term of screen.getAllByText(label, { exact: true })) {
+          expect(term).toBeVisible();
+        }
+      }
       expect(
         screen.getByText(
           "Controlled synthetic source order, not retrieval time.",

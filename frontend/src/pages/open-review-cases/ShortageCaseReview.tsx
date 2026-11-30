@@ -1,3 +1,4 @@
+import TechnicalDetails from "./evidence/TechnicalDetails";
 import type { ShortageCase, ShortageRow } from "./openReviewCases";
 import { SHORTAGE_KIND_LABELS } from "./changeSummary";
 import { SourceValueDisplay } from "./evidence/SourceValueDisplay";
@@ -140,38 +141,42 @@ export function ShortageProvenance({
                 <dd>{source.sourceName}</dd>
               </div>
               <div>
-                <dt>Raw file</dt>
-                <dd className="monospace-value">
-                  {source.fileName}
-                  {source.evidenceAvailable === false && (
-                    <span className="evidence-missing">
-                      {" "}
-                      (no longer stored)
-                    </span>
-                  )}
-                </dd>
-              </div>
-              <div>
-                <dt>Checksum</dt>
-                <dd className="monospace-value">{source.checksum}</dd>
-              </div>
-              <div>
-                <dt>Line</dt>
-                <dd className="monospace-value">
-                  {source.lineNumber ?? "Not in this file"}
-                </dd>
-              </div>
-              <div>
-                <dt>Downloaded</dt>
-                <dd>
-                  {formatTimestamp(source.retrievedAt) ?? source.retrievedAt}
-                </dd>
-              </div>
-              <div>
                 <dt>Licence</dt>
                 <dd>{source.licence}</dd>
               </div>
             </dl>
+            <TechnicalDetails>
+              <dl>
+                <div>
+                  <dt>Raw file</dt>
+                  <dd className="monospace-value">
+                    {source.fileName}
+                    {source.evidenceAvailable === false && (
+                      <span className="evidence-missing">
+                        {" "}
+                        (no longer stored)
+                      </span>
+                    )}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Checksum</dt>
+                  <dd className="monospace-value">{source.checksum}</dd>
+                </div>
+                <div>
+                  <dt>Line</dt>
+                  <dd className="monospace-value">
+                    {source.lineNumber ?? "Not in this file"}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Downloaded</dt>
+                  <dd>
+                    {formatTimestamp(source.retrievedAt) ?? source.retrievedAt}
+                  </dd>
+                </div>
+              </dl>
+            </TechnicalDetails>
             <p className="evidence-note">{source.note}</p>
           </section>
         );
