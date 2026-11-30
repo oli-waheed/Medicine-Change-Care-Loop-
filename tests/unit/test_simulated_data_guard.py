@@ -37,7 +37,7 @@ FORBIDDEN_PATTERNS = {
 
 
 def _id(path: Path) -> str:
-    return str(path.relative_to(ROOT))
+    return path.relative_to(ROOT).as_posix()
 
 
 def test_the_guard_sees_the_expected_files():
