@@ -37,6 +37,7 @@
 
   /* Text */
   --color-heading: #0b4545;
+  --color-title: #7a4f0a; /* bronze-gold page titles, 6.2:1 */
   --color-text: #1b3a3a;
   --color-text-muted: #486463;
 
@@ -49,10 +50,20 @@
 
   /* Sidebar */
   --sidebar-bg: #0c4a4a;
+  --sidebar-gradient: linear-gradient(
+    180deg,
+    #11605d 0%,
+    #0c4a4a 45%,
+    #083a3a 100%
+  );
   --sidebar-text: #ffffff;
   --sidebar-muted: #b9dcd8;
   --sidebar-border: #1d6462;
-  --sidebar-current-bg: #ffffff;
+  --sidebar-current-bg: linear-gradient(
+    135deg,
+    #f6d98a 0%,
+    #e9bd5c 100%
+  ); /* gold */
   --sidebar-hover-bg: #12605e;
   --sidebar-link: #8fe6d8;
   --sidebar-current-text: #0c4a4a;

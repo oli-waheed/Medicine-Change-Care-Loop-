@@ -89,6 +89,19 @@ describe("Application shell (feature 003)", () => {
       expect(fetchMock).toHaveBeenCalledTimes(1);
     });
 
+    it("slides the decorative pill to the current page", async () => {
+      renderAt("/");
+      await screen.findByText("There are no open review cases.");
+      const pill = document.querySelector<HTMLElement>(".sidebar-pill")!;
+      expect(pill).toHaveAttribute("aria-hidden", "true");
+      expect(pill).toHaveAttribute("data-page", "open-review-cases");
+      fireEvent.click(sidebarLinks()[5]);
+      await screen.findByRole("heading", { level: 1, name: "About the Data" });
+      // The same element moves (so it can slide), now under About the Data.
+      expect(document.querySelector(".sidebar-pill")).toBe(pill);
+      expect(pill).toHaveAttribute("data-page", "about-data");
+    });
+
     it("returns to the previous page with the browser back button", async () => {
       renderAt("/");
       await screen.findByText("There are no open review cases.");
