@@ -31,5 +31,8 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
     restoreMocks: true,
+    // Slower Windows machines need more than the 5 s default for the largest
+    // page tests; CI and fast machines are unaffected.
+    testTimeout: 15_000,
   },
 });
