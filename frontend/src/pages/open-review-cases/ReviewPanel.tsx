@@ -88,7 +88,11 @@ export default function ReviewPanel({
   }
 
   return (
-    <section className="case-review" aria-labelledby={`${id}-heading`}>
+    <section
+      id="case-review"
+      className="case-review"
+      aria-labelledby={`${id}-heading`}
+    >
       <div className="case-review-heading">
         <h3 id={`${id}-heading`}>Review</h3>
         <span className={`status-badge case-status--${status.toLowerCase()}`}>

@@ -48,6 +48,9 @@ export default function CaseDetail({
           <p className="case-identity">
             {reviewCase.medicineIdentifier} · {reviewCase.identifierGranularity}
           </p>
+          <a className="go-to-review" href="#case-review">
+            Go to review ↓
+          </a>
         </div>
         <div className="case-heading-badges">
           <span className={`change-kind-badge change-kind-badge--${variant}`}>
