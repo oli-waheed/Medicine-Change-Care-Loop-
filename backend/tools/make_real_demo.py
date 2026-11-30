@@ -18,6 +18,7 @@ Usage, from the backend folder:
 2. Writes the fictional records: one package with a VNR change, up to three other
    changed packages and one package no longer present, each with one record, and
    two records on one more changed package, which the app must treat as AMBIGUOUS.
+   Each record is labelled with the medicine's name from the catalogue.
 3. Builds data/demo-latest: loads the older release, then the newer one, so the
    newer comparison creates review cases. The real-data database is only read.
 4. Starts the backend on the demo database at port 8000 for the frontend.
@@ -37,6 +38,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[2]
 DATASET = (
@@ -113,18 +115,47 @@ def choose_packages(pair: list[dict], changed_count: int = 3) -> tuple[list[dict
     return picked, ambiguous
 
 
-def fictional_records(picked: list[dict], ambiguous: dict | None) -> dict:
-    """The records file: one fictional record per picked package, two on ``ambiguous``."""
+def medicine_name(package_record: dict | None) -> str | None:
+    """'Name strength, form' from a catalogue package record, or None if it has none."""
+    product = (package_record or {}).get("product") or {}
+
+    def value(field: str) -> str:
+        item = product.get(field)
+        text = item.get("value") if isinstance(item, dict) else item
+        return " ".join(str(text or "").split())
+
+    name, strength, form = value("name"), value("strength"), value("pharmaceuticalForm")
+    if not name:
+        return None
+    label = f"{name} {strength}".strip()
+    return f"{label}, {form}" if form else label
+
+
+def _display(outcome: dict, names: dict[str, str]) -> str:
+    package = outcome["medicineIdentifier"]
+    name = names.get(package)
+    if outcome["changeKind"] == "NO_LONGER_PRESENT":
+        return f"{name} (no longer in the register)" if name else f"Package {package}"
+    return name or f"Package {package}"
+
+
+def fictional_records(
+    picked: list[dict], ambiguous: dict | None, names: dict[str, str] | None = None
+) -> dict:
+    """The records file: one fictional record per picked package, two on ``ambiguous``.
+
+    ``medicine_display`` is the medicine's name from the catalogue (``names``, by
+    Pakkaustunnus) when known, otherwise the package number. The people are fictional.
+    """
+    names = names or {}
     records = []
     for number, outcome in enumerate(picked, start=1):
-        package = outcome["medicineIdentifier"]
-        kind = "changed" if outcome["changeKind"] == "FIELDS_CHANGED" else "no longer present"
         records.append(
             {
                 "record_id": f"SIM-DEMO-MED-{number}",
                 "person_reference": f"SIM-DEMO-PERSON-{number}",
-                "medicine_display": f"Fictional record {number} (package {package}, {kind})",
-                "Pakkaustunnus": package,
+                "medicine_display": _display(outcome, names),
+                "Pakkaustunnus": outcome["medicineIdentifier"],
             }
         )
     if ambiguous is not None:
@@ -133,7 +164,7 @@ def fictional_records(picked: list[dict], ambiguous: dict | None) -> dict:
                 {
                     "record_id": f"SIM-DEMO-MED-AMB-{suffix}",
                     "person_reference": f"SIM-DEMO-PERSON-AMB-{suffix}",
-                    "medicine_display": f"Fictional record AMB-{suffix} (same package on purpose)",
+                    "medicine_display": _display(ambiguous, names),
                     "Pakkaustunnus": ambiguous["medicineIdentifier"],
                 }
             )
@@ -286,6 +317,16 @@ def main() -> None:
             check_fimea(args.port)
         outcomes = get_json(args.port, "/api/change-processing-outcomes")
         history = get_json(args.port, "/api/source-history").get("basicRegister", [])
+        picked, ambiguous = choose_packages(newest_pair(outcomes), args.changed)
+        names = {}
+        for outcome in [*picked, *([ambiguous] if ambiguous else [])]:
+            package = outcome["medicineIdentifier"]
+            try:
+                record = get_json(args.port, f"/api/medicine-catalogue/packages/{quote(package)}")
+            except (OSError, ValueError):  # e.g. 404: no longer in the catalogue
+                continue
+            if name := medicine_name(record):
+                names[package] = name
     finally:
         stop_backend(backend)
     built = (demo / "demo.sqlite3").exists()
@@ -313,12 +354,12 @@ def main() -> None:
     if demo.exists():
         shutil.rmtree(demo)
     demo.mkdir(parents=True)
-    picked, ambiguous = choose_packages(pair, args.changed)
-    records = fictional_records(picked, ambiguous)
+    records = fictional_records(picked, ambiguous, names)
     records_path = demo / "demo-records.json"
     records_path.write_text(json.dumps(records, indent=2), encoding="utf-8")
     for record in records["records"]:
-        print(f"    {record['record_id']:<22} package {record['Pakkaustunnus']}")
+        record_id, package = record["record_id"], record["Pakkaustunnus"]
+        print(f"    {record_id:<22} {package:>8}  {record['medicine_display']}")
 
     print("3/3 Building the demo database (two uploads, up to a minute each) ...")
     files = {sha256(path): path for path in (args.real / "source-releases").rglob("*.xml")}

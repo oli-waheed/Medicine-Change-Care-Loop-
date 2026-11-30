@@ -97,4 +97,5 @@ Status on 2026-11-21.
 - **Start script** (30 Nov): `start.bat` starts the backend (demo, real or test data) and the frontend in two windows and opens the app.
 - **Features 017–019 merged** (30 Nov): the read-only medicine intelligence API (017), the hospital pharmacy daily digest with constitution 1.2.0 (019) and the portfolio release (018) were committed locally on 21 Nov but not pushed; the team approved them, and they were brought onto `main` after today's changes (pull request).
 - **GitHub Codespaces** (30 Nov): "Open in GitHub Codespaces" in the README starts the app in the browser with the synthetic test releases (`.devcontainer/`).
+- **Review page polish** (30 Nov), after usability feedback: counts of the shown cases by review status, a "Go to review" link from the case heading, no text smaller than 13 px, and demo records labelled with the medicine's name from the catalogue. The layout, statuses and scope stay as they were.
 - Features 001–019 are done and approved.

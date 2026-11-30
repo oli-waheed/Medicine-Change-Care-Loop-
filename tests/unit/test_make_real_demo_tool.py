@@ -96,3 +96,35 @@ def test_records_are_fictional_and_load_as_simulated(tmp_path):
     path.write_text(tool.json.dumps(data), encoding="utf-8")
     loaded = load_simulated_medication_records(path)
     assert len(loaded) == 4
+
+
+def _catalogue(name, strength="", form=""):
+    return {
+        "product": {
+            "name": {"state": "value", "value": name},
+            "strength": {"state": "value", "value": strength},
+            "pharmaceuticalForm": {"state": "value", "value": form},
+        }
+    }
+
+
+def test_medicine_name_from_the_catalogue_record():
+    assert tool.medicine_name(_catalogue("Panadol", "500 mg", "tabletti")) == (
+        "Panadol 500 mg, tabletti"
+    )
+    assert tool.medicine_name(_catalogue("Panadol")) == "Panadol"
+    assert tool.medicine_name(_catalogue("")) is None
+    assert tool.medicine_name(None) is None
+
+
+def test_records_are_labelled_with_the_medicine_name():
+    picked = [_outcome("P1"), _outcome("R1", kind="NO_LONGER_PRESENT"), _outcome("P2")]
+    names = {"P1": "Panadol 500 mg, tabletti", "R1": "Burana 400 mg, tabletti"}
+    displays = [
+        r["medicine_display"] for r in tool.fictional_records(picked, None, names)["records"]
+    ]
+    assert displays == [
+        "Panadol 500 mg, tabletti",
+        "Burana 400 mg, tabletti (no longer in the register)",
+        "Package P2",
+    ]
