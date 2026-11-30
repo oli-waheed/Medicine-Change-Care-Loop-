@@ -16,6 +16,9 @@ export default defineConfig({
   },
 
   server: {
+    // Listen on IPv4 loopback: "localhost" can resolve to IPv6 (::1) only,
+    // and Codespaces port forwarding then finds nothing on 127.0.0.1 (404).
+    host: "127.0.0.1",
     // GitHub Codespaces opens the dev server under *.app.github.dev.
     allowedHosts: [".app.github.dev"],
     proxy: {
