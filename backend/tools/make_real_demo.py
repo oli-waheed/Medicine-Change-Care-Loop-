@@ -48,14 +48,29 @@ DATASET = (
 # --- choosing packages and writing records (no I/O) --------------------------------
 
 
+def _pair(outcome: dict) -> tuple[str, str] | None:
+    """(prior, current) release checksums, or None when the outcome does not record them.
+
+    Outcomes are stored as written at the time; ones from older app versions may
+    lack the source details and are skipped.
+    """
+    sources = outcome.get("sources") or {}
+    prior = (sources.get("prior") or {}).get("checksum")
+    current = (sources.get("current") or {}).get("checksum")
+    return (prior, current) if prior and current else None
+
+
 def newest_pair(outcomes: list[dict]) -> list[dict]:
-    """The outcomes of the newest compared release pair."""
-    newest = max(outcome["sourceOrder"]["current"] for outcome in outcomes)
-    return [outcome for outcome in outcomes if outcome["sourceOrder"]["current"] == newest]
+    """The outcomes of the newest compared release pair (the latest detected one)."""
+    usable = [outcome for outcome in outcomes if _pair(outcome)]
+    if not usable:
+        return []
+    latest = max(usable, key=lambda outcome: outcome.get("detectedAt") or "")
+    return [outcome for outcome in usable if _pair(outcome) == _pair(latest)]
 
 
 def _changes_vnr(outcome: dict) -> bool:
-    return any("VNR" in field for field in outcome["changedFields"])
+    return any("VNR" in field for field in outcome.get("changedFields") or [])
 
 
 def choose_packages(pair: list[dict], changed_count: int = 3) -> tuple[list[dict], dict | None]:
@@ -258,6 +273,8 @@ def main() -> None:
         sys.exit("The real-data database has no compared release pair yet.")
 
     pair = newest_pair(outcomes)
+    if not pair:
+        sys.exit("No stored change records with source details; load a newer release first.")
     reference = next((o for o in pair if o["changeKind"] == "FIELDS_CHANGED"), pair[0])
     prior, current = reference["sources"]["prior"], reference["sources"]["current"]
     print(f"    Newest pair: {prior['releaseDate']['value']} -> {current['releaseDate']['value']}")
