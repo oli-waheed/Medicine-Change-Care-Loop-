@@ -18,13 +18,22 @@ def _outcome(package: str, kind: str = "FIELDS_CHANGED", fields=(), order: int =
         "medicineIdentifier": package,
         "changeKind": kind,
         "changedFields": list(fields),
+        "sources": {"prior": {"checksum": f"r{order - 1}"}, "current": {"checksum": f"r{order}"}},
         "sourceOrder": {"prior": order - 1, "current": order},
+        "detectedAt": f"2026-11-{order:02d}T10:00:00+00:00",
     }
 
 
 def test_only_the_newest_pair_is_used():
     outcomes = [_outcome("OLD", order=2), _outcome("NEW-1", order=3), _outcome("NEW-2", order=3)]
     assert [o["medicineIdentifier"] for o in tool.newest_pair(outcomes)] == ["NEW-1", "NEW-2"]
+
+
+def test_outcomes_written_by_older_versions_are_skipped():
+    old = {"medicineIdentifier": "OLD", "changeKind": "FIELDS_CHANGED", "detectedAt": "2026-12-01"}
+    outcomes = [old, _outcome("NEW-1", order=3)]
+    assert [o["medicineIdentifier"] for o in tool.newest_pair(outcomes)] == ["NEW-1"]
+    assert tool.newest_pair([old]) == []
 
 
 def test_choice_covers_vnr_other_changes_removal_and_an_ambiguous_package():
