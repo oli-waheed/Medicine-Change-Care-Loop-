@@ -89,4 +89,5 @@ Status on 2026-11-21.
 ## Week 49 (2026-11-30 – 2026-12-06)
 
 - **Final sprint fixes** (30 Nov): features 009–016 approved by the team; two tests now compare paths in POSIX form so they also pass on Windows; the frontend lockfile was updated with `npm audit fix` (`undici`, used only through `jsdom` in tests); the leftover `feature-004-t001-t006.patch` was removed.
+- **Second real-data validation** (30 Nov): Fimea's 2026-11-30 release was downloaded with "Check for new Fimea release" and compared with 2026-11-21; every automatic release check passed (197 changed, 10 removed, 119 new packages), and the first pair gave the same figures again. Report: `docs/validation/2026-11-30-real-release-comparison.md`.
 - Features 001–016 are done and approved.
