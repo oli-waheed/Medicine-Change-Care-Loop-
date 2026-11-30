@@ -137,7 +137,30 @@ Proposed as later features (numbers 001–019 are used):
   notes; a pilot needs authenticated identities);
 - a data adapter boundary so pharmacy data never mixes with Fimea source data.
 
-### 3.4 Later ideas from the reviews (not planned)
+### 3.4 Authentication (planned)
+
+The prototype has no log-in or log-out on purpose: it runs on one machine with
+simulated records, a reviewer is identified only by initials that nobody checks,
+and the `/api/v1` key is one shared key (see
+`docs/limitations-and-safety.md`). Home-made passwords would add risk without
+making a pilot possible, so the plan is:
+
+- **Single sign-on**: users sign in with the organisation's existing account
+  (for example Microsoft Entra ID or the hospital's own identity service through
+  OpenID Connect), so the app never stores passwords. Roles from that service
+  decide who may only read, who may record reviews and who may change settings
+  such as the digest recipients.
+- **Audit log**: every recorded review, status change, export and settings
+  change is saved with the signed-in user, the time and what changed; entries
+  are only added, never edited or deleted. This replaces the unverified initials
+  of feature 007.
+- **API keys per client**: each system that calls `/api/v1` gets its own key
+  that can be withdrawn on its own.
+
+This needs a new feature with its own spec and the organisation's identity
+service; it is not part of the course prototype.
+
+### 3.5 Later ideas from the reviews (not planned)
 
 Recall and safety-action manager (needs official recall sources and batch
 data), expiry and lifecycle monitoring, multi-branch views, task orchestration,
