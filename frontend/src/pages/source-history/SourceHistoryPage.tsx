@@ -316,7 +316,7 @@ export default function SourceHistoryPage() {
   return (
     <div className="history-page">
       <header className="page-header">
-        <p className="eyebrow">Medicine Change Care Loop</p>
+        <p className="eyebrow brand-eyebrow">Medicine Change Care Loop</p>
         <h1>Source History</h1>
         <p className="page-description">
           Every source file the app has stored, and the automatic checks of each

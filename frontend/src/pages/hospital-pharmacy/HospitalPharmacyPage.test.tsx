@@ -108,8 +108,8 @@ describe("Hospital Pharmacy (feature 019)", () => {
     expect(within(steps).getByText("Sent by phone.")).toBeInTheDocument();
 
     // Deliveries and recorded changes.
-    expect(screen.getByText("E-mail deliveries (2)")).toBeInTheDocument();
-    expect(screen.getAllByText("Written")).toHaveLength(2);
+    expect(screen.getByText("Simulated e-mail outbox (2)")).toBeInTheDocument();
+    expect(screen.getAllByText("Saved to outbox")).toHaveLength(2);
     expect(screen.getAllByText("Interest added")).toHaveLength(2);
     expect(document.body.textContent).not.toMatch(CLINICAL_WORDS);
     expect(document.querySelectorAll("form")).toHaveLength(0);

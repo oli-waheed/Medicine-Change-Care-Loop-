@@ -48,7 +48,7 @@ export default function MedicineCataloguePage() {
 
   const header = (
     <header className="page-header">
-      <p className="eyebrow">Medicine Change Care Loop</p>
+      <p className="eyebrow brand-eyebrow">Medicine Change Care Loop</p>
       <h1>Medicine Catalogue</h1>
       <p className="page-description">
         Browse the packages, products and active substances of the active

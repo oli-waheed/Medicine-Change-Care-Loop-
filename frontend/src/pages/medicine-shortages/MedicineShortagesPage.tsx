@@ -85,7 +85,7 @@ function Packages({
 function SourceSummary({ data }: { data: ShortagePage }) {
   const source = data.source;
   const counts = Object.entries(data.validCounts)
-    .map(([value, count]) => `${count} ${value}`)
+    .map(([value, count]) => `${count} ${VALID_LABELS[value] ?? value}`)
     .join(" · ");
   return (
     <section className="catalogue-source" aria-label="Shortage data source">
@@ -204,7 +204,7 @@ export default function MedicineShortagesPage() {
   return (
     <div className="catalogue-page shortages-page">
       <header className="page-header">
-        <p className="eyebrow">Medicine Change Care Loop</p>
+        <p className="eyebrow brand-eyebrow">Medicine Change Care Loop</p>
         <h1>Medicine Shortages</h1>
         <p className="page-description">
           Shortages reported to Fimea by marketing authorisation holders, as
@@ -337,6 +337,12 @@ export default function MedicineShortagesPage() {
                           className={`shortage-valid shortage-valid--${shortage.valid === "K" ? "yes" : "other"}`}
                         >
                           <Published value={shortage.valid} />
+                          {VALID_LABELS[shortage.valid] && (
+                            <span className="shortage-valid-meaning">
+                              {" "}
+                              {VALID_LABELS[shortage.valid].slice(2)}
+                            </span>
+                          )}
                         </span>
                       </td>
                       <td className="shortage-date">

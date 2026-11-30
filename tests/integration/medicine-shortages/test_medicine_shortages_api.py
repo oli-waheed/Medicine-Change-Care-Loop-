@@ -386,6 +386,38 @@ def test_a_failed_daily_update_is_recorded_and_not_retried_the_same_day(isolated
     assert run["outcome"]["basicRegister"]["error"] == "Could not reach Fimea: timed out."
 
 
+def test_the_daily_update_reports_whether_it_is_running(isolated_app, fimea):
+    import threading
+
+    started, release = threading.Event(), threading.Event()
+
+    def slow_jobs():
+        started.set()
+        release.wait(10)
+        return {}
+
+    scheduler = DailyUpdateScheduler(
+        store=isolated_app.state.store,
+        update_time="06:00",
+        run_jobs=slow_jobs,
+        now=lambda: datetime.fromisoformat("2099-01-05T09:00:00+02:00"),
+    )
+    with TestClient(isolated_app) as client:
+        assert client.get("/api/daily-updates").json()["running"] is False
+        isolated_app.state.daily_update_scheduler = scheduler
+        worker = threading.Thread(target=scheduler.tick)
+        worker.start()
+        assert started.wait(10)
+        during = client.get("/api/daily-updates").json()
+        release.set()
+        worker.join(10)
+        after = client.get("/api/daily-updates").json()
+    assert during["running"] is True
+    assert during["lastRun"]["finishedAt"] is None
+    assert after["running"] is False
+    assert after["lastRun"]["finishedAt"] is not None
+
+
 def test_the_backend_starts_the_daily_update_only_when_configured(isolated_app, fimea):
     with TestClient(isolated_app):
         assert isolated_app.state.daily_update_scheduler is None

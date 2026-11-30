@@ -135,3 +135,9 @@
   background: var(--warning-bg);
   color: var(--warning-text);
 }
+
+/* The meaning of the published letter, as Fimea describes the column. */
+.shortage-valid-meaning {
+  font-weight: 400;
+  white-space: nowrap;
+}

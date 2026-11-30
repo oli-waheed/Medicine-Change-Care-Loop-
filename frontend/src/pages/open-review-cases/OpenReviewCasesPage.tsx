@@ -83,7 +83,7 @@ export default function OpenReviewCasesPage() {
   return (
     <div className="open-cases-page">
       <header className="page-header">
-        <p className="eyebrow">Medicine Change Care Loop</p>
+        <p className="eyebrow brand-eyebrow">Medicine Change Care Loop</p>
         <h1>Open review cases</h1>
         <p className="page-description">
           Review source-data changes with their simulated record match and

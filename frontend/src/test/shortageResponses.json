@@ -188,6 +188,7 @@
   },
   "/api/daily-updates": {
     "enabled": true,
+    "running": false,
     "time": "06:00",
     "timeZone": "UTC+02:00",
     "lastRun": {

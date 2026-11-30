@@ -78,7 +78,9 @@ describe("Medicine Shortages (feature 006)", () => {
     expect(source).toHaveTextContent("Fimea shortage data (Shortages.txt)");
     expect(source).toHaveTextContent("2099-01-05 04:00 UTC");
     expect(source).toHaveTextContent("2099-01-02");
-    expect(source).toHaveTextContent("3 (1 E · 2 K)");
+    expect(source).toHaveTextContent(
+      "3 (1 E (ongoing: no) · 2 K (ongoing: yes))",
+    );
     expect(source).toHaveTextContent("CC BY 4.0");
     expect(source).toHaveTextContent(
       "https://data.pilvi.fimea.fi/avoin-data/Shortages.txt",
@@ -97,7 +99,7 @@ describe("Medicine Shortages (feature 006)", () => {
     expect(cells[0][1]).toContain("Fictional Product Blue");
     expect(cells[0][1]).toContain("Package ID SIM-PKG-200");
     expect(cells[0].slice(2)).toEqual([
-      "K",
+      "K (ongoing: yes)",
       "2099-01-01",
       "2099-02-15",
       "2098-12-01",
@@ -217,6 +219,77 @@ describe("Medicine Shortages (feature 006)", () => {
     expect(alert).toHaveTextContent("The update did not complete.");
     expect(alert).toHaveTextContent("Could not reach Fimea: timed out.");
     expect(rows()).toHaveLength(3);
+  });
+
+  function dailyUpdate(change: (daily: Record<string, unknown>) => void) {
+    const daily = structuredClone(
+      shortageResponse("/api/daily-updates"),
+    ) as Record<string, unknown>;
+    change(daily);
+    fetchMock.mockImplementation(async (url: string, init?: RequestInit) =>
+      url === "/api/daily-updates"
+        ? { ok: true, status: 200, json: async () => daily }
+        : shortageFetch(url, init),
+    );
+  }
+
+  it("says when the automatic update is still in progress", async () => {
+    dailyUpdate((daily) => {
+      daily.running = true;
+      const run = daily.lastRun as Record<string, unknown>;
+      run.finishedAt = null;
+      run.outcome = null;
+    });
+    renderPage();
+    await loaded();
+    expect(
+      await screen.findByText(
+        /Automatic update in progress since 2099-01-05 04:00 UTC/,
+      ),
+    ).toBeVisible();
+    expect(screen.queryByText(/not completed/)).toBeNull();
+  });
+
+  it("says when the automatic update did not finish", async () => {
+    dailyUpdate((daily) => {
+      daily.running = false;
+      const run = daily.lastRun as Record<string, unknown>;
+      run.finishedAt = null;
+      run.outcome = null;
+    });
+    renderPage();
+    await loaded();
+    expect(
+      await screen.findByText(
+        /did not finish because the backend stopped during it.*next automatic update is tomorrow at 06:00/,
+      ),
+    ).toBeVisible();
+  });
+
+  it("shows why a source failed in the automatic update", async () => {
+    dailyUpdate((daily) => {
+      const run = daily.lastRun as {
+        outcome: Record<string, Record<string, unknown>>;
+      };
+      run.outcome.basicRegister.phase = "FAILED";
+      run.outcome.basicRegister.error = "Could not reach Fimea: timed out.";
+    });
+    renderPage();
+    await loaded();
+    expect(
+      await screen.findByText(
+        /shortages updated; Basic Register failed \(Could not reach Fimea: timed out\.\)\./,
+      ),
+    ).toBeVisible();
+  });
+
+  it("explains the published K and E letters", async () => {
+    renderPage();
+    await loaded();
+    expect(
+      screen.getByText(/1 E \(ongoing: no\) · 2 K \(ongoing: yes\)/),
+    ).toBeVisible();
+    expect(within(rows()[0]).getByText(/ongoing: (yes|no)/)).toBeVisible();
   });
 
   it("shows the daily automatic update and its last run", async () => {
